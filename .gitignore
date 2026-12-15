@@ -22,3 +22,17 @@ Thumbs.db
 
 # Archivos temporales
 *.log
+
+# Configuracion privada
+.env.*
+!.env.example
+
+# Auditorias locales
+auditoria_final/
+auditoria_mysql/
+playwright-report/
+test-results/
+
+# Cobertura de pruebas
+.coverage
+htmlcov/
