@@ -15,7 +15,7 @@
 | Git | 3 | Ramas por responsabilidad, commits publicados y merge; trabajo individual sujeto a confirmación del docente. |
 | Comprensión y defensa individual | 45 | Explicar implementación y responder dos preguntas del docente. |
 
-No equivale a nota obtenida. En la instalación local V7 se aprobaron 46/46 pruebas Django, 12/12 verificaciones Postman y 18/18 pruebas de extremo a extremo en Chromium. MySQL nativo y defensa individual siguen pendientes. Véase docs/AUDITORIA_EVA04.md.
+No equivale a nota obtenida. En la instalación local V7 se aprobaron 46/46 pruebas Django, 12/12 verificaciones Postman y 18/18 pruebas de extremo a extremo en Chromium. Se repitieron las tres suites con idénticos resultados sobre MySQL Community Server 8.4.13; 24 migraciones aplicadas desde cero y 13 tablas creadas. La defensa individual y la aceptación de la modalidad individual siguen pendientes. Véase docs/AUDITORIA_EVA04.md.
 
 ## Historial de previsualización V6 (anterior a la auditoría real V7)
 
@@ -31,7 +31,7 @@ No equivale a nota obtenida. En la instalación local V7 se aprobaron 46/46 prue
 2. `python manage.py test --verbosity 2` (esperado: 46 pruebas aprobadas).
 3. Abrir el sitio; demostrar login, CRUD de un registro temporal y persistencia. Cerrar/abrir navegador y revocar otro acceso. Capturar evidencia sin credenciales ni tokens.
 4. Ejecutar la colección Postman en orden. Usar un registro de prueba y mostrarlo en la base de datos antes de eliminarlo.
-5. Mostrar versión del motor y tablas `auth_user`, `authtoken_token`, `django_session`, `bicicletas_bicicleta`, `bicicletas_sesionusuario`, sin mostrar valores sensibles. Si se usa MariaDB, confirmar con el docente si se acepta o repetir las pruebas sobre MySQL.
+5. Mostrar versión del motor y tablas `auth_user`, `authtoken_token`, `django_session`, `bicicletas_bicicleta`, `bicicletas_sesionusuario`, sin mostrar valores sensibles. Para la demostración utilizar MySQL Community Server 8.4.13, motor validado y exigido por la pauta.
 6. Presentar ramas remotas y commits reales. Verificar que `.env` y `.venv` están ignorados. No inventar contribuciones.
 
 ## Defensa rápida

@@ -31,11 +31,30 @@ python manage.py test --verbosity 2
 ```
 Importar la colección Postman incluida en EVA04, configurar sus variables locales y ejecutar sus 11 solicitudes. Demostrar login, CRUD, persistencia de sesión, revocación de otro navegador y logout.
 
+## Validación adicional sobre MySQL nativo
+
+15 de diciembre de 2026, 18:42:04–18:43:40 (Santiago). Commit auditado: [4bda6ab](https://github.com/kerryflod3d-cmd/bikestore/commit/4bda6abe717f1b468493045417fe300a13f8f8ac).
+
+| Verificación | Resultado |
+|---|---|
+| MySQL Community Server — GPL | Motor 8.4.13; ZIP 8.4.13.1 LTS Windows x64 |
+| Migraciones desde esquema vacío | 24 aplicadas; 13 tablas; 0 pendientes |
+| Django | 46/46; 82,646 s |
+| Newman 6.2.3 / colección Postman | 12/12 aserciones, 11 solicitudes; 2,226 s |
+| Chromium | 18/18; 71,891 s |
+| Responsive | 40 combinaciones |
+| HTTP | 572 respuestas, 10 errores esperados, 0 inesperados |
+| JavaScript y transporte | 0 errores inesperados |
+| Limpieza | 0 usuarios, tokens, sesiones, bicicletas y registros de sesión residuales |
+| Integridad de evidencias | 90/90 archivos del manifiesto SHA-256, 60/60 capturas del manifiesto Chromium |
+| Ejecución completa | Código 0; 96,291 s (suites parcialmente paralelas) |
+
+MySQL se ejecutó en 127.0.0.1:3307 con un usuario limitado a los esquemas de validación y pruebas. MariaDB en 3306 conservó su PID. Python 3.14.4 x64, pip 26.3.1; las dependencias exactas de Django se incluyen en requirements-docente.txt. pip check sin incidencias. Se reprodujo el hallazgo bajo del identificador conservado tras un login fallido; no se detectaron secretos en las superficies examinadas. npm notificó dependencias transitivas obsoletas de Newman, herramienta de auditoría externa al runtime de Django.
+
+Resultados documentados por Codex en la instalación local; las huellas del código coincidieron antes y después y el árbol estaba limpio. La revisión posterior comprobó la integridad del ZIP suministrado, no ejecutó nuevamente el servidor. La documentación posterior no modifica el código auditado.
+
 ## Pendientes de cierre
-- Código V7 y recursos locales incorporados por etapas; verificar el historial y repetir las pruebas en la instalación de entrega.
-- Comprobar MySQL nativo, exigido en la pauta; MariaDB no es el mismo motor.
-- Configurar usuario SQL limitado y secretos locales; no publicar .env, tokens ni evidencias privadas.
-- Verificar el repositorio final y preparar la defensa individual.
-- Confirmar con el docente la modalidad individual solicitada por el estudiante.
+- Demostración con una cuenta y datos ficticios locales; mantener secretos fuera de GitHub.
+- Defensa individual y confirmación de esa modalidad por el docente.
 
 Las evidencias completas se conservan localmente. Este registro no garantiza una calificación oficial ni certifica seguridad de producción.

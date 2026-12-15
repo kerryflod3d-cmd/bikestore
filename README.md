@@ -5,28 +5,28 @@ Sistema de gestión de inventario de bicicletas para Programación Backend (INAC
 
 ## Estado de la V7 (15 de diciembre de 2026)
 
-Versión visual Carbon / Race aprobada. Recursos fotográficos locales, sin descargas externas. Resultados de la instalación local: 46/46 pruebas Django (69,560 s), 12/12 verificaciones Postman y 18/18 pruebas Chromium; motor comprobado MariaDB 10.11.19. No se ha certificado todavía MySQL nativo, exigido en la pauta. Se conserva el backend auditado. Ver [registro de auditoría](docs/AUDITORIA_EVA04.md) y [cambios V7](V7_CAMBIOS.md). Las evidencias completas se conservan localmente; no se publican secretos ni perfiles de prueba.
+Versión visual Carbon / Race aprobada. Recursos fotográficos locales, sin descargas externas. Resultados de la instalación local: 46/46 pruebas Django (69,560 s), 12/12 verificaciones Postman y 18/18 pruebas Chromium; motor comprobado MariaDB 10.11.19. La misma V7, en el commit `4bda6abe717f1b468493045417fe300a13f8f8ac`, aprobó también 46/46 pruebas Django, 12/12 aserciones Postman mediante Newman y 18/18 casos Chromium sobre MySQL Community Server 8.4.13 (paquete Windows x64 8.4.13.1 LTS), con 24 migraciones desde un esquema vacío. Se conserva el backend auditado. Ver [registro de auditoría](docs/AUDITORIA_EVA04.md) y [cambios V7](V7_CAMBIOS.md). Las evidencias completas se conservan localmente; no se publican secretos ni perfiles de prueba.
 
 ## Requisitos
 
-- Python 3.12 o 3.13 recomendado para reducir problemas de compatibilidad de dependencias.
+- Python 3.14.4 x64 es la versión comprobada en la auditoría MySQL. Python 3.12 o 3.13 son alternativas no verificadas en esa auditoría.
 - MySQL Server 8.4 LTS recomendado (Django 5.2 admite MySQL desde 8.0.11; usar 8.0.16 o superior para que las restricciones CHECK se apliquen). XAMPP incluye normalmente MariaDB, no MySQL Server; si se usa MariaDB, Django 5.2 requiere 10.5 o superior y el docente debe aceptar esa alternativa.
 - Git, y Postman para la demostración.
-- Las dependencias se especifican por rangos compatibles; generar un archivo de versiones exactas en el entorno de entrega tras instalar y probar.
+- Las dependencias se especifican por rangos compatibles en `requirements.txt`; `requirements-docente.txt` contiene las versiones exactas validadas sobre MySQL.
 
 ## Instalación en Windows (PowerShell)
 
 Si ya tienes el repositorio y `.env`, conserva tu archivo `.env`, la carpeta `.git` y el entorno virtual si es compatible. No elimines tu base de datos existente. Integra los archivos de esta actualización sobre el repositorio original.
 
 ```powershell
-py -3.12 -m venv .venv
+py -3.14 -m venv .venv
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-docente.txt
 ```
 
-Si tienes Python 3.13 en vez de 3.12, cambia `py -3.12` por `py -3.13`. Verifica `python --version` y `python -m pip show Django djangorestframework mysqlclient`. Si `mysqlclient` no tiene una rueda compatible, utiliza una versión de Python soportada con una rueda disponible; no cambies silenciosamente a SQLite.
+Para reproducir exactamente la auditoría, utiliza Python 3.14.4 x64. Verifica `python --version` y `python -m pip show Django djangorestframework mysqlclient`. Si `mysqlclient` no tiene una rueda compatible, utiliza una versión de Python soportada con una rueda disponible; no cambies silenciosamente a SQLite.
 
 ### Base de datos
 
@@ -103,7 +103,7 @@ Sin token o con token inválido: 401. Datos inválidos: 400. ID inexistente: 404
 3. Ejecutar la colección Postman en orden. Mostrar 401 sin token; login API; listar; crear; consultar por ID; actualizar; validar error 400; eliminar; verificar 404; logout y nuevo 401.
 4. Mostrar persistencia en MySQL mediante `SHOW TABLES;`, `SELECT VERSION();`, `SELECT id, marca, modelo, precio, stock FROM bicicletas_bicicleta;` y `SELECT id, usuario_id, creada, expira, revocada FROM bicicletas_sesionusuario;`. No mostrar claves de sesión ni tokens completos. Capturar la creación/actualización antes de eliminar el registro de prueba.
 5. Ejecutar `python manage.py test bicicletas`. Registrar salida real, no afirmar que pasa si no se ha ejecutado.
-6. Presentar historial Git, ramas remotas, contribuciones reales de cada integrante y Merge.
+6. Presentar historial Git, ramas remotas, commits y merges reales del trabajo individual.
 
 ## Control de versiones
 
@@ -124,7 +124,7 @@ Seis imágenes IA fotorrealistas locales por categoría, catálogo y tabla con r
 
 Para actualizar, extraer el parche V6 en la carpeta que contiene `manage.py`, manteniendo `.env`, `.venv`, `.git` y la base de datos. No reinstalar dependencias ni descargar fotos. Reiniciar el servidor y actualizar el navegador. Ejecutar `python manage.py test --verbosity 2`: se esperan 46 pruebas (38 originales y ocho regresiones nuevas); el resultado debe verificarse en el equipo de entrega. Los recursos visuales no describen modelos reales. `cargar_demo.py` es opcional y solo añade registros ficticios.
 
-La V6 no cambia modelos, migraciones, rutas, sesiones, API ni lógica de negocio. El catálogo sigue siendo utilizable como tabla sin JavaScript. El cierre académico requiere el motor MySQL exigido, evidencias manuales y de Postman, ramas y merge reales y defensa individual.
+La V6 no cambia modelos, migraciones, rutas, sesiones, API ni lógica de negocio. El catálogo sigue siendo utilizable como tabla sin JavaScript. La auditoría posterior de V7 validó MySQL nativo, evidencias funcionales y Postman; las ramas y merges están publicados. La defensa individual y la aceptación de la modalidad individual corresponden al docente.
 
 ### Seguridad y alcance
 
