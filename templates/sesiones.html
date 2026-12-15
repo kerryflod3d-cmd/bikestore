@@ -1,9 +1,10 @@
 {% extends 'base.html' %}
 {% block title %}Mis sesiones{% endblock %}
 {% block content %}
-<section class="page-heading"><div><p class="eyebrow">SEGURIDAD / ACCESOS</p><h1>Mis sesiones</h1><p>Consulta tus accesos y revoca sesiones que ya no utilices.</p></div></section>
+<section class="page-heading"><div><p class="eyebrow">SEGURIDAD</p><h1>Administración de sesiones</h1><p>Consulta tus accesos y revoca sesiones que ya no utilices.</p></div></section>
+<div class="session-info">Las sesiones tienen una vigencia de 7 días. Puedes cerrar este acceso o revocar otros navegadores desde este panel.</div>
 <section class="panel">
-<div class="table-scroll"><table>
+<div class="table-scroll" role="region" aria-label="Sesiones de acceso" tabindex="0"><table>
 <thead><tr><th scope="col">Sesión</th><th scope="col">Inicio</th><th scope="col">Vencimiento</th><th scope="col">Estado</th><th scope="col">Acción</th></tr></thead>
 <tbody>{% for sesion in sesiones %}<tr>
 <td>#{{ sesion.pk }} {% if sesion.actual %}<small class="block muted">Este navegador</small>{% endif %}</td>

@@ -1,8 +1,9 @@
 {% extends 'base.html' %}
 {% block title %}Inventario{% endblock %}
 {% block content %}
+{% load static %}
 <div class="page-heading">
-    <div><p class="eyebrow">ADMINISTRACIÓN / INVENTARIO</p><h1>Inventario de bicicletas</h1><p>Consulta y administra todos los registros de la tienda.</p></div>
+    <div><p class="eyebrow">INVENTARIO</p><h1>Bicicletas</h1><p>Gestiona el catálogo, stock y precios de tu tienda.</p></div>
     <a class="btn primary" href="{% url 'bicicletas:crear' %}">+ Nueva bicicleta</a>
 </div>
 <section class="panel">
@@ -11,12 +12,15 @@
         <div><label for="tipo">Tipo</label><select id="tipo" name="tipo"><option value="">Todos los tipos</option>{% for valor, nombre in tipos %}<option value="{{ valor }}" {% if tipo == valor %}selected{% endif %}>{{ nombre }}</option>{% endfor %}</select></div>
         <div class="actions"><button class="btn secondary" type="submit">Buscar</button><a class="btn plain" href="{% url 'bicicletas:listar' %}">Limpiar</a></div>
     </form>
-    <div class="table-meta">{{ bicicletas|length }} registro{{ bicicletas|length|pluralize }}</div>
+    <div class="catalog-toolbar"><div class="table-meta">{{ bicicletas|length }} registro{{ bicicletas|length|pluralize }} · Imágenes IA referenciales por categoría</div><div class="view-switch" hidden role="group" aria-label="Vista del inventario"><button type="button" data-view="cards" aria-pressed="false">▦ Catálogo</button><button type="button" data-view="table" aria-pressed="true">☰ Tabla</button></div></div>
     {% if bicicletas %}
-    <div class="table-scroll"><table>
+    <div class="catalog-grid" id="catalog-cards" hidden>{% for bici in bicicletas %}<article class="product-card">
+      <div class="product-photo" data-type="{{ bici.tipo }}"><img src="{% static 'bicicletas/media/' %}{{ bici.tipo }}.webp" data-category="{{ bici.tipo }}" alt="" width="536" height="430" loading="lazy" decoding="async"><span class="photo-label">Imagen referencial · IA</span><span class="product-id">BS / {{ bici.pk }}</span></div>
+      <div class="product-body"><p class="eyebrow">{{ bici.get_tipo_display }} / {{ bici.marca }}</p><h2>{{ bici.modelo }}</h2><p class="muted">Aro {{ bici.aro }} · {{ bici.color }}</p><div class="product-details"><strong>${{ bici.precio|floatformat:"0g" }} <small>CLP</small></strong>{% if bici.stock %}<span class="status available">{{ bici.stock }} uds.</span>{% else %}<span class="status unavailable">Sin stock</span>{% endif %}</div>{% if bici.descripcion %}<p class="description">{{ bici.descripcion }}</p>{% endif %}<div class="row-actions"><a class="btn primary" href="{% url 'bicicletas:editar' bici.pk %}" aria-label="Editar {{ bici }}">Editar ↗</a><a class="btn danger-outline" href="{% url 'bicicletas:eliminar' bici.pk %}" aria-label="Eliminar {{ bici }}">Eliminar</a></div></div></article>{% endfor %}</div>
+    <div id="catalog-table" class="table-scroll" role="region" aria-label="Inventario de bicicletas" tabindex="0"><table>
         <thead><tr><th scope="col">Marca / modelo</th><th scope="col">Tipo</th><th scope="col">Aro / color</th><th scope="col">Precio</th><th scope="col">Stock</th><th scope="col">Acciones</th></tr></thead>
         <tbody>{% for bici in bicicletas %}<tr>
-            <td><strong>{{ bici.marca }} {{ bici.modelo }}</strong>{% if bici.descripcion %}<small class="muted block description">{{ bici.descripcion }}</small>{% endif %}</td>
+            <td><div class="table-product"><img src="{% static 'bicicletas/media/' %}{{ bici.tipo }}.webp" data-category="{{ bici.tipo }}" alt="" width="80" height="64" loading="lazy" decoding="async"><div><strong>{{ bici.marca }} {{ bici.modelo }}</strong>{% if bici.descripcion %}<small class="muted block description">{{ bici.descripcion }}</small>{% endif %}</div></div></td>
             <td>{{ bici.get_tipo_display }}</td><td>{{ bici.aro }}″<small class="muted block">{{ bici.color }}</small></td><td class="numeric">${{ bici.precio|floatformat:"0g" }}</td>
             <td>{% if bici.stock %}<span class="status available">{{ bici.stock }} uds.</span>{% else %}<span class="status unavailable">Sin stock</span>{% endif %}</td>
             <td><div class="row-actions"><a class="btn small secondary" href="{% url 'bicicletas:editar' bici.pk %}" aria-label="Editar {{ bici }}">Editar</a><a class="btn small danger-outline" href="{% url 'bicicletas:eliminar' bici.pk %}" aria-label="Eliminar {{ bici }}">Eliminar</a></div></td>

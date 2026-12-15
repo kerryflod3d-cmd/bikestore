@@ -1,13 +1,14 @@
 {% extends 'base.html' %}
 {% block title %}Registrar bicicleta{% endblock %}
 {% block content %}
+{% load static %}
 <div class="page-heading"><div><a class="text-link" href="{% url 'bicicletas:listar' %}">← Volver al inventario</a><h1>Registrar bicicleta</h1><p>Agrega un nuevo modelo y su cantidad disponible.</p></div></div>
-<section class="panel form-panel">
+<div class="form-workspace"><section class="panel form-panel">
     <div class="panel-heading"><div><p class="eyebrow">NUEVO REGISTRO</p><h2>Datos de la bicicleta</h2></div><small class="muted">* Campos obligatorios</small></div>
     <form method="post" class="record-form">
         {% csrf_token %}
         {% include 'campos_formulario.html' %}
         <div class="form-actions"><a class="btn secondary" href="{% url 'bicicletas:listar' %}">Cancelar</a><button class="btn primary" type="submit">Registrar bicicleta</button></div>
     </form>
-</section>
+</section><aside class="form-preview"><div class="preview-photo"><img src="{% static 'bicicletas/media/ruta.webp' %}" data-preview-photo data-photo="ruta" alt=""/><span class="photo-label">Imagen referencial · IA</span></div><div class="preview-copy"><p class="eyebrow">VISTA PREVIA / EN VIVO</p><h2 data-preview-name>Tu próximo modelo</h2><p data-preview-spec>Tipo · Aro · Color</p><strong data-preview-price>— CLP</strong><span data-preview-stock>— unidades</span><small>La vista previa no guarda cambios hasta confirmar el formulario.</small></div></aside></div>
 {% endblock %}
