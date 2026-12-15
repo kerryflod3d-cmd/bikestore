@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block title %}Mis sesiones{% endblock %}
+{% block content %}
+<section class="page-heading"><div><p class="eyebrow">SEGURIDAD / ACCESOS</p><h1>Mis sesiones</h1><p>Consulta tus accesos y revoca sesiones que ya no utilices.</p></div></section>
+<section class="panel">
+<div class="table-scroll"><table>
+<thead><tr><th scope="col">Sesión</th><th scope="col">Inicio</th><th scope="col">Vencimiento</th><th scope="col">Estado</th><th scope="col">Acción</th></tr></thead>
+<tbody>{% for sesion in sesiones %}<tr>
+<td>#{{ sesion.pk }} {% if sesion.actual %}<small class="block muted">Este navegador</small>{% endif %}</td>
+<td>{{ sesion.creada|date:"d/m/Y H:i" }}</td><td>{{ sesion.expira|date:"d/m/Y H:i" }}</td>
+<td><span class="status {% if sesion.activa %}available{% else %}unavailable{% endif %}">{{ sesion.estado }}</span></td>
+<td>{% if sesion.activa %}<form method="post" action="{% url 'bicicletas:revocar_sesion' sesion.pk %}">{% csrf_token %}<button type="submit" class="btn danger-outline small">{% if sesion.actual %}Cerrar sesión{% else %}Revocar{% endif %}</button></form>{% else %}—{% endif %}</td>
+</tr>{% empty %}<tr><td colspan="5">No hay sesiones registradas.</td></tr>{% endfor %}</tbody>
+</table></div></section>
+{% endblock %}

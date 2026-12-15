@@ -21,11 +21,16 @@
                 </svg>
                 <span>Bike<span class="brand-accent">Store</span><small>Gestión de inventario</small></span>
             </a>
+            {% if request.user.is_authenticated and request.sesion_bikestore %}
             <nav aria-label="Navegación principal">
                 <a href="{% url 'bicicletas:inicio' %}" {% if request.resolver_match.url_name == 'inicio' %}aria-current="page"{% endif %}>Inicio</a>
                 <a href="{% url 'bicicletas:listar' %}" {% if request.resolver_match.url_name == 'listar' %}aria-current="page"{% endif %}>Inventario</a>
                 <a class="nav-create" href="{% url 'bicicletas:crear' %}" {% if request.resolver_match.url_name == 'crear' %}aria-current="page"{% endif %}>+ Nueva bicicleta</a>
+                <a href="{% url 'bicicletas:sesiones' %}">Sesiones</a>
+                <span class="nav-user">{{ request.user.username }}</span>
+                <form method="post" action="{% url 'bicicletas:logout' %}">{% csrf_token %}<button class="nav-logout" type="submit">Salir</button></form>
             </nav>
+            {% endif %}
         </div>
     </header>
     <main class="container" id="contenido">
@@ -34,6 +39,6 @@
         {% endfor %}
         {% block content %}{% endblock %}
     </main>
-    <footer class="footer"><div class="container footer-inner"><span>BikeStore · Gestión de bicicletas</span><span>Programación Backend · Django + MariaDB</span></div></footer>
+    <footer class="footer"><div class="container footer-inner"><span>BikeStore · Gestión de bicicletas</span><span>Programación Backend · Django + MySQL</span></div></footer>
 </body>
 </html>
