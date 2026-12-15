@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Iniciar sesión{% endblock %}
+{% block content %}
+<section class="auth-layout">
+    <div class="hero auth-intro"><div><p class="eyebrow">BIKESTORE / ACCESO PRIVADO</p><h1>Tu inventario, bajo control.</h1><p>Ingresa para gestionar bicicletas, stock y tus sesiones de acceso.</p></div></div>
+    <div class="panel auth-panel">
+        <div class="panel-heading"><div><p class="eyebrow">ACCESO SEGURO</p><h2>Iniciar sesión</h2></div></div>
+        <form method="post" class="record-form">
+            {% csrf_token %}<input type="hidden" name="next" value="{{ next }}">
+            {{ form.non_field_errors }}
+            {% for field in form %}<div class="auth-field">{{ field.label_tag }}{{ field }}{{ field.errors }}</div>{% endfor %}
+            <p class="muted auth-note">Tu sesión permanecerá activa durante 7 días, salvo que la cierres o sea revocada.</p>
+            <button type="submit" class="btn primary auth-submit">Ingresar →</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

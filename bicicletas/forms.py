@@ -5,6 +5,12 @@ from .models import Bicicleta
 class BicicletaCrearForm(forms.ModelForm):
     """Formulario para registrar una bicicleta nueva."""
 
+    def clean_stock(self):
+        stock = self.cleaned_data["stock"]
+        if stock > 2147483647:
+            raise forms.ValidationError("El stock excede el máximo permitido.")
+        return stock
+
     class Meta:
         model = Bicicleta
         fields = ["marca", "modelo", "tipo", "aro", "color", "precio", "stock", "descripcion"]

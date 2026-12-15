@@ -1,4 +1,5 @@
 
+from django.conf import settings
 from django.db import models
 from django.core.validators import MinValueValidator
 
@@ -72,3 +73,21 @@ class Bicicleta(models.Model):
 
     def __str__(self):
         return f"{self.marca} {self.modelo}"
+
+
+class SesionUsuario(models.Model):
+    """Registro administrativo de sesiones web; nunca exponer session_key al cliente."""
+    usuario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
+                                related_name="sesiones_bikestore")
+    session_key = models.CharField(max_length=40, unique=True, editable=False)
+    creada = models.DateTimeField(auto_now_add=True)
+    expira = models.DateTimeField()
+    revocada = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-creada"]
+        verbose_name = "Sesión de usuario"
+        verbose_name_plural = "Sesiones de usuario"
+
+    def __str__(self):
+        return f"Sesión {self.pk} de {self.usuario}"

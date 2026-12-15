@@ -3,10 +3,12 @@ from django.db.models import Q, Sum
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods
 
+from .decorators import sesion_requerida
 from .forms import BicicletaCrearForm, BicicletaEditarForm
 from .models import Bicicleta
 
 
+@sesion_requerida
 @require_http_methods(["GET"])
 def inicio(request):
     bicicletas = Bicicleta.objects.all()
@@ -20,6 +22,7 @@ def inicio(request):
     return render(request, "inicio.html", contexto)
 
 
+@sesion_requerida
 @require_http_methods(["GET"])
 def listar(request):
     bicicletas = Bicicleta.objects.all()
@@ -36,6 +39,7 @@ def listar(request):
     })
 
 
+@sesion_requerida
 @require_http_methods(["GET", "POST"])
 def crear(request):
     if request.method == "POST":
@@ -49,6 +53,7 @@ def crear(request):
     return render(request, "crear.html", {"form": form})
 
 
+@sesion_requerida
 @require_http_methods(["GET", "POST"])
 def editar(request, pk):
     bicicleta = get_object_or_404(Bicicleta, pk=pk)
@@ -64,6 +69,7 @@ def editar(request, pk):
     return render(request, "editar.html", {"form": form, "bicicleta": bicicleta})
 
 
+@sesion_requerida
 @require_http_methods(["GET", "POST"])
 def eliminar(request, pk):
     bicicleta = get_object_or_404(Bicicleta, pk=pk)

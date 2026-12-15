@@ -124,3 +124,15 @@ dd { font-weight: 700; margin: 4px 0 0; overflow-wrap: anywhere; }
     .filters > div { width: 100%; }
     th, td { padding: 12px; } .record-summary { grid-template-columns: 1fr; }
 }
+
+/* EVA04: autenticación y administración de sesiones */
+.nav-user { font-size: 13px; color: #c3d5cc; overflow-wrap: anywhere; }
+.nav-logout { background: transparent; border: 1px solid #688177; border-radius: 7px; padding: 8px 12px; color: white; font-size: 14px; }
+.nav-logout:hover { background: #345346; }
+.auth-layout { max-width: 900px; margin: 40px auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: stretch; }
+.auth-intro { margin: 0; }
+.auth-field { margin-bottom: 18px; }
+.auth-note { font-size: 13px; margin-bottom: 18px; }
+.auth-submit { width: 100%; }
+.errorlist { color: var(--red); padding-left: 20px; font-size: 13px; }
+@media (max-width: 720px) { .auth-layout { grid-template-columns: 1fr; margin: 10px auto; } }

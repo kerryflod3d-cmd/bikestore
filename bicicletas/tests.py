@@ -1,3 +1,4 @@
+from django.contrib.auth import get_user_model
 from django.db import DatabaseError, transaction
 from django.test import Client, TestCase
 from django.urls import reverse
@@ -7,6 +8,8 @@ from .models import Bicicleta
 
 class InventarioTests(TestCase):
     def setUp(self):
+        self.usuario = get_user_model().objects.create_user(username="inventario", password="Prueba-2026-segura!")
+        self.client.post(reverse("bicicletas:login"), {"username": "inventario", "password": "Prueba-2026-segura!"})
         self.datos = {
             "marca": "Trek", "modelo": "Marlin 5", "tipo": "mtb", "aro": "29",
             "color": "Negro", "precio": "399990", "stock": "3", "descripcion": "",
