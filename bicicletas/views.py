@@ -26,6 +26,7 @@ def inicio(request):
 @require_http_methods(["GET"])
 def listar(request):
     bicicletas = Bicicleta.objects.all()
+    # Los filtros se combinan sobre el QuerySet antes de consultar el inventario.
     buscar = request.GET.get("q", "").strip()
     tipo = request.GET.get("tipo", "")
     if buscar:
@@ -44,6 +45,7 @@ def listar(request):
 def crear(request):
     if request.method == "POST":
         form = BicicletaCrearForm(request.POST)
+        # Solo se persisten datos que superan las validaciones del formulario.
         if form.is_valid():
             form.save()
             messages.success(request, "Bicicleta registrada correctamente.")

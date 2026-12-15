@@ -13,6 +13,7 @@ DEBUG = os.getenv("DJANGO_DEBUG", "1") == "1"
 
 ALLOWED_HOSTS = ["localhost", "127.0.0.1"]
 
+# Aplicaciones de Django, autenticación por token de DRF y gestión de inventario.
 INSTALLED_APPS = [
     "django.contrib.admin",
     "django.contrib.auth",
@@ -25,6 +26,7 @@ INSTALLED_APPS = [
     "bicicletas",
 ]
 
+# El orden habilita sesiones antes de autenticar al usuario y proteger formularios.
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
@@ -54,6 +56,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
+# MySQL usa credenciales locales y codificación utf8mb4 para texto internacional.
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.mysql",
@@ -101,8 +104,10 @@ DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 # Sesiones web persistentes de duración fija (7 días).
 SESSION_ENGINE = "django.contrib.sessions.backends.db"
 SESSION_COOKIE_AGE = 7 * 24 * 60 * 60
+# La cookie permanece después de cerrar el navegador hasta su fecha de expiración.
 SESSION_EXPIRE_AT_BROWSER_CLOSE = False
 SESSION_SAVE_EVERY_REQUEST = False
+# HttpOnly limita el acceso desde JavaScript; SameSite reduce envíos entre sitios.
 SESSION_COOKIE_HTTPONLY = True
 SESSION_COOKIE_SAMESITE = "Lax"
 SESSION_COOKIE_SECURE = not DEBUG
