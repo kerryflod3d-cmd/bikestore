@@ -36,3 +36,7 @@ test-results/
 # Cobertura de pruebas
 .coverage
 htmlcov/
+
+# Archivos de evidencia local comprimidos
+auditoria_final.zip
+auditoria_mysql.zip

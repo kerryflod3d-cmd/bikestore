@@ -1,6 +1,11 @@
-# BikeStore — EVA04
+# BikeStore V7 — EVA04
 
 Sistema de gestión de inventario de bicicletas para Programación Backend (INACAP). Amplía la aplicación original con autenticación de usuarios, sesiones persistentes revocables y una API REST protegida con `TokenAuthentication` de Django REST Framework (no JWT).
+
+
+## Estado de la V7 (15 de diciembre de 2026)
+
+Versión visual Carbon / Race aprobada. Recursos fotográficos locales, sin descargas externas. Resultados de la instalación local: 46/46 pruebas Django (69,560 s), 12/12 verificaciones Postman y 18/18 pruebas Chromium; motor comprobado MariaDB 10.11.19. No se ha certificado todavía MySQL nativo, exigido en la pauta. Se conserva el backend auditado. Ver [registro de auditoría](docs/AUDITORIA_EVA04.md) y [cambios V7](V7_CAMBIOS.md). Las evidencias completas se conservan localmente; no se publican secretos ni perfiles de prueba.
 
 ## Requisitos
 
@@ -100,24 +105,29 @@ Sin token o con token inválido: 401. Datos inválidos: 400. ID inexistente: 404
 5. Ejecutar `python manage.py test bicicletas`. Registrar salida real, no afirmar que pasa si no se ha ejecutado.
 6. Presentar historial Git, ramas remotas, contribuciones reales de cada integrante y Merge.
 
-## Trabajo colaborativo
+## Control de versiones
 
-El ZIP original de GitHub no incluye `.git`. El ZIP EVA04 tampoco crea commits ni ramas ficticias. Integrar los cambios en el repositorio original y distribuir responsabilidades reales. Ejemplo: un integrante integra sesiones y vistas; otro integra API, pruebas y documentación, revisando juntos los archivos compartidos. Crear las ramas desde una base común, hacer commits propios y resolver conflictos reales si ocurren. No es necesario inventar conflictos.
+Autor: Iván Morales. El trabajo se realiza individualmente; las ramas representan responsabilidades técnicas reales, no integrantes distintos. Las etapas originales de EVA04 y V7 se integran desde sus archivos fuente mediante commits y merges, conservando el historial de BikeStore 1.0. La modalidad individual debe confirmarse con el docente, dado que la pauta especifica parejas.
 
-```powershell
-git switch main
-git pull --ff-only
-git switch -c eva04/ivan-auth
-# Integrar y revisar archivos correspondientes al aporte propio.
-git add <archivos-revisados>
-git commit -m "Implementa autenticacion y sesiones persistentes"
-git push -u origin eva04/ivan-auth
-```
+Consultar el historial con `git log --graph --oneline --all` y las ramas remotas con `git branch -r`.
 
-El otro integrante crea su propia rama desde `main`, realiza sus aportes y publica. Luego integrar mediante Merge o pull requests con merge commit y verificar el resultado con `git log --graph --oneline --all`. No compartir las credenciales del compañero ni atribuirle cambios que no realizó.
+## Historial de validación anterior (V1–V6)
 
-## Estado de validación de esta entrega
-
-Se revisó la sintaxis de los archivos Python y se conservaron las migraciones anteriores. Las 38 pruebas están preparadas, pero no se han ejecutado en el entorno de generación por falta de Django/DRF/MySQL y ausencia de acceso a las dependencias. La instalación, las migraciones, pruebas con MySQL y demo del navegador/Postman deben verificarse en el equipo de entrega antes de considerar la evaluación terminada.
+Las 38 pruebas de V1 fueron ejecutadas por Iván en su equipo Windows: todas aprobadas, 0 errores, 58,142 segundos. V6 conserva el backend de V1 y añade ocho pruebas de regresión. Las pruebas fueron repetidas posteriormente en V7; véase el registro de auditoría al inicio.
 
 Autor del proyecto original: Iván Morales.
+
+
+## V6 — Atelier Performance / Studio
+
+Seis imágenes IA fotorrealistas locales por categoría, catálogo y tabla con recursos WebP, vista previa y confirmación de eliminación con imagen referencial. No se añadió ninguna pantalla, entidad ni endpoint. El logo y los colores de V5 se conservaron y refinaron.
+
+Para actualizar, extraer el parche V6 en la carpeta que contiene `manage.py`, manteniendo `.env`, `.venv`, `.git` y la base de datos. No reinstalar dependencias ni descargar fotos. Reiniciar el servidor y actualizar el navegador. Ejecutar `python manage.py test --verbosity 2`: se esperan 46 pruebas (38 originales y ocho regresiones nuevas); el resultado debe verificarse en el equipo de entrega. Los recursos visuales no describen modelos reales. `cargar_demo.py` es opcional y solo añade registros ficticios.
+
+La V6 no cambia modelos, migraciones, rutas, sesiones, API ni lógica de negocio. El catálogo sigue siendo utilizable como tabla sin JavaScript. El cierre académico requiere el motor MySQL exigido, evidencias manuales y de Postman, ramas y merge reales y defensa individual.
+
+### Seguridad y alcance
+
+HTTP y DEBUG son exclusivamente para la demo local. No publicar el servidor de desarrollo. Utilizar una cuenta SQL limitada a la base del proyecto y su base de pruebas; no publicar `.env`, contraseñas, tokens ni claves de sesión. Rotar cualquier secreto divulgado. Para producción faltaría HTTPS, configuración de hosts, gestión de secretos, limitación de intentos de login, permisos por rol si el negocio lo requiere, respaldos y estrategia de expiración/rotación de tokens. El TokenAuthentication de DRF estándar no expira automáticamente.
+
+Véase `CONTROL_EVA04.md` para el cierre y `CREDITOS_FOTOGRAFIA.md` para la procedencia de recursos.
