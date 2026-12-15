@@ -6,6 +6,7 @@ from django.core.validators import MinValueValidator
 
 class Bicicleta(models.Model):
 
+    # Catálogos de valores permitidos para formularios y serializadores.
     TIPOS = [
         ("mtb", "Mountain Bike"),
         ("urbana", "Urbana"),
@@ -44,6 +45,7 @@ class Bicicleta(models.Model):
 
     color = models.CharField(max_length=50)
 
+    # El precio se almacena en pesos chilenos enteros y debe ser positivo.
     precio = models.DecimalField(
         max_digits=10,
         decimal_places=0,
@@ -77,11 +79,13 @@ class Bicicleta(models.Model):
 
 class SesionUsuario(models.Model):
     """Registro administrativo de sesiones web; nunca exponer session_key al cliente."""
+    # Cada sesión pertenece a una cuenta; al eliminarla se eliminan sus registros.
     usuario = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
                                 related_name="sesiones_bikestore")
     session_key = models.CharField(max_length=40, unique=True, editable=False)
     creada = models.DateTimeField(auto_now_add=True)
     expira = models.DateTimeField()
+    # Un valor nulo indica que no hubo revocación explícita.
     revocada = models.DateTimeField(null=True, blank=True)
 
     class Meta:

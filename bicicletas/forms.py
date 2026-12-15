@@ -5,6 +5,7 @@ from .models import Bicicleta
 class BicicletaCrearForm(forms.ModelForm):
     """Formulario para registrar una bicicleta nueva."""
 
+    # El límite coincide con el entero positivo admitido por el campo del modelo.
     def clean_stock(self):
         stock = self.cleaned_data["stock"]
         if stock > 2147483647:
@@ -15,6 +16,7 @@ class BicicletaCrearForm(forms.ModelForm):
         model = Bicicleta
         fields = ["marca", "modelo", "tipo", "aro", "color", "precio", "stock", "descripcion"]
         labels = {"precio": "Precio (CLP)", "aro": "Aro (pulgadas)", "descripcion": "Descripción"}
+        # Los atributos HTML ayudan al usuario; la validación real ocurre en Django.
         widgets = {
             "precio": forms.NumberInput(attrs={"min": 1, "step": 1}),
             "stock": forms.NumberInput(attrs={"min": 0, "step": 1}),
