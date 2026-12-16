@@ -1,34 +1,36 @@
 from django import forms
 from .models import Bicicleta
+from .validators import (PRECIO_MIN, PRECIO_MAX, STOCK_MAX, DESCRIPCION_MAX,
+                         normalizar_nombre)
+
+
+class NombreFormField(forms.CharField):
+    def to_python(self, value):
+        return normalizar_nombre(super().to_python(value))
 
 
 class BicicletaCrearForm(forms.ModelForm):
-    """Formulario para registrar una bicicleta nueva."""
+    """Registra una bicicleta y aplica las reglas del modelo antes de guardar."""
 
-    # El límite coincide con el entero positivo admitido por el campo del modelo.
-    def clean_stock(self):
-        stock = self.cleaned_data["stock"]
-        if stock > 2147483647:
-            raise forms.ValidationError("El stock excede el máximo permitido.")
-        return stock
+    marca = NombreFormField(min_length=2, max_length=60)
+    modelo = NombreFormField(min_length=1, max_length=100)
+    color = NombreFormField(min_length=2, max_length=50)
 
     class Meta:
         model = Bicicleta
         fields = ["marca", "modelo", "tipo", "aro", "color", "precio", "stock", "descripcion"]
         labels = {"precio": "Precio (CLP)", "aro": "Aro (pulgadas)", "descripcion": "Descripción"}
-        # Los atributos HTML ayudan al usuario; la validación real ocurre en Django.
         widgets = {
-            "precio": forms.NumberInput(attrs={"min": 1, "step": 1}),
-            "stock": forms.NumberInput(attrs={"min": 0, "step": 1}),
-            "descripcion": forms.Textarea(attrs={"rows": 3}),
+            "precio": forms.NumberInput(attrs={"min": PRECIO_MIN, "max": PRECIO_MAX, "step": 1}),
+            "stock": forms.NumberInput(attrs={"min": 0, "max": STOCK_MAX, "step": 1}),
+            "descripcion": forms.Textarea(attrs={"rows": 3, "maxlength": DESCRIPCION_MAX}),
         }
-        help_texts = {"precio": "Ingresa el precio en pesos chilenos, sin decimales.",
-                      "stock": "Cantidad de unidades disponibles."}
+        help_texts = {
+            "precio": "Entre $10.000 y $20.000.000 CLP, sin decimales.",
+            "stock": "Entre 0 y 500 unidades por referencia.",
+            "descripcion": "Máximo 1.000 caracteres.",
+        }
 
 
 class BicicletaEditarForm(BicicletaCrearForm):
-    """Formulario de edición: mismos campos y reglas, con ayuda contextual."""
-
-    class Meta(BicicletaCrearForm.Meta):
-        help_texts = {"precio": "Actualiza el precio de venta en pesos chilenos.",
-                      "stock": "Indica la cantidad actual de unidades disponibles."}
+    """La edición aplica las mismas reglas que la creación."""

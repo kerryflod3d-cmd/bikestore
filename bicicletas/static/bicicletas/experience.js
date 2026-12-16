@@ -31,3 +31,14 @@
   const preview=document.querySelector('.form-preview');
   if(preview){const field=n=>document.querySelector(`#id_${n}`);const val=n=>field(n)?.value.trim()||'';const label=n=>{const f=field(n);return f?.selectedOptions?.[0]?.textContent.trim()||val(n);};let last;const render=()=>{preview.querySelector('[data-preview-name]').textContent=[val('marca'),val('modelo')].filter(Boolean).join(' ')||'Tu próximo modelo';preview.querySelector('[data-preview-spec]').textContent=[val('tipo')?label('tipo'):'Tipo',val('aro')?`${val('aro')}″`:'Aro',val('color')||'Color'].join(' · ');const price=Number(val('precio'));preview.querySelector('[data-preview-price]').textContent=val('precio')&&Number.isFinite(price)&&price>0?`$${price.toLocaleString('es-CL')} CLP`:'— CLP';preview.querySelector('[data-preview-stock]').textContent=val('stock')&&Number.isInteger(Number(val('stock')))&&Number(val('stock'))>=0?`${Number(val('stock')).toLocaleString('es-CL')} unidades`:'— unidades';const key=categories.has(val('tipo'))?val('tipo'):'ruta';if(last!==key){last=key;photo(preview.querySelector('[data-preview-photo]'),key);}};document.querySelector('.form-panel form')?.addEventListener('input',render);document.querySelector('.form-panel form')?.addEventListener('change',render);render();}
 })();
+
+(() => {
+  const field = document.querySelector('#id_descripcion');
+  if (!field || field.maxLength < 0) return;
+  const counter = document.createElement('small');
+  counter.className = 'help';
+  field.insertAdjacentElement('afterend', counter);
+  const update = () => { counter.textContent = field.value.length + ' / ' + field.maxLength + ' caracteres'; };
+  field.addEventListener('input', update);
+  update();
+})();

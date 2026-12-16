@@ -14,3 +14,6 @@
 @media(prefers-reduced-motion:reduce){.enter,.card-reveal{animation:none!important;opacity:1;transform:none}}
 /* Keep photographs edge-to-edge rather than letterboxing them. */
 .product-photo img{object-fit:cover;object-position:center 52%}.preview-photo img{object-fit:cover;object-position:center}.product-photo{aspect-ratio:16/10}@media(max-width:480px){.product-photo{aspect-ratio:16/10}}
+
+/* Alerta de reposición, sin cambiar la identidad visual. */
+.status.low-stock{background:#49381c;color:#ffda86}
