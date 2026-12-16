@@ -11,44 +11,124 @@ Sistema web de gestión de inventario de bicicletas para la evaluación EVA04 de
 
 ## Requisitos
 
-Entorno validado en Windows x64: Python 3.14.4, MySQL Community Server 8.4.13 (paquete 8.4.13.1), Django 5.2.20 y Django REST Framework 3.16.1. Para MySQL se requiere el runtime de Microsoft Visual C++ x64. Postman es opcional para probar la API.
+- Windows x64, Git y Python 3.14.4.
+- MySQL Community Server 8.4.13 instalado e iniciado (paquete Windows 8.4.13.1); runtime Microsoft Visual C++ x64.
+- Django 5.2.20 y Django REST Framework 3.16.1, instalados desde `requirements-docente.txt`.
+- Postman es opcional para demostrar la API REST.
 
-## Instalación
+## Instalación desde cero en Windows
 
-Clonar el repositorio y abrir PowerShell en la carpeta que contiene `manage.py`.
+Usar **Símbolo del sistema (CMD)**. El proyecto no requiere instaladores propios ni cambios en la política de ejecución de PowerShell.
 
-```powershell
+### 1. Clonar e instalar dependencias
+
+```cmd
+git clone https://github.com/kerryflod3d-cmd/bikestore.git
+cd bikestore
 py -3.14 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-docente.txt
-Copy-Item .env.example .env
+.venv\Scripts\activate.bat
+python -m pip install -r requirements-docente.txt
+python -m pip check
 ```
 
-Crear una base vacía y una cuenta local en MySQL. Ejecutar lo siguiente con una cuenta administrativa; si ya existen la base o el usuario, revisar la configuración antes de continuar.
+`pip check` debe indicar `No broken requirements found.`
+
+### 2. Crear la base de datos en MySQL
+
+Si MySQL ya está instalado e iniciado, no es necesario reinstalarlo. Utilizar el puerto asignado al servidor MySQL: normalmente 3306; en el equipo de validación se utilizó 3307 porque XAMPP ocupaba 3306.
+
+Abrir el cliente MySQL con la cuenta administrativa. Ejemplo para la instalación oficial y puerto 3306 (ajustar ruta o puerto si corresponde):
+
+```cmd
+"C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql.exe" -h 127.0.0.1 -P 3306 -u root -p
+```
+
+Introducir la contraseña de MySQL al solicitarla. En el indicador `mysql>`, ejecutar:
 
 ```sql
 CREATE DATABASE bikestore_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 CREATE USER 'bikestore_user'@'127.0.0.1' IDENTIFIED BY 'TU_CONTRASENA';
-GRANT ALL PRIVILEGES ON bikestore_db.* TO 'bikestore_user'@'127.0.0.1';
-GRANT ALL PRIVILEGES ON test_bikestore_db.* TO 'bikestore_user'@'127.0.0.1';
-SELECT VERSION();
+GRANT ALL PRIVILEGES ON `bikestore\_db`.* TO 'bikestore_user'@'127.0.0.1';
+GRANT ALL PRIVILEGES ON `test\_bikestore\_db`.* TO 'bikestore_user'@'127.0.0.1';
+SELECT VERSION(), @@port;
+exit;
 ```
 
-Editar el archivo local `.env`: asignar una clave Django aleatoria, las credenciales SQL, el host 127.0.0.1 y el puerto de MySQL (3306 o el configurado). Mantener `DJANGO_DEBUG=1` únicamente para la demostración local. Generar la clave con:
+Sustituir `TU_CONTRASENA` por una contraseña local propia. Los guiones bajos se escapan en las concesiones para limitar los permisos a los nombres exactos de los esquemas. El segundo permiso permite a Django crear y eliminar su base de pruebas temporal. Si la base o la cuenta ya existen, revisar sus credenciales y permisos; no eliminar datos existentes ni recrear cuentas innecesariamente.
 
-```powershell
-.\.venv\Scripts\python.exe -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"
+### 3. Configurar la conexión
+
+Desde la carpeta que contiene `manage.py`, crear `.env` solo si todavía no existe y generar una clave aleatoria:
+
+```cmd
+copy .env.example .env
+python -c "import secrets; print(secrets.token_urlsafe(48))"
+notepad "%CD%\.env"
 ```
 
-Aplicar migraciones, crear una cuenta y ejecutar:
+Reemplazar los valores de la plantilla por los datos reales de la instalación:
 
-```powershell
-.\.venv\Scripts\python.exe manage.py migrate
-.\.venv\Scripts\python.exe manage.py check --database default
-.\.venv\Scripts\python.exe manage.py createsuperuser
-.\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
+```dotenv
+DJANGO_SECRET_KEY=CLAVE_ALEATORIA_GENERADA
+DB_NAME=bikestore_db
+DB_USER=bikestore_user
+DB_PASSWORD="TU_CONTRASENA"
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DJANGO_DEBUG=1
 ```
 
-Abrir http://127.0.0.1:8000/ e iniciar sesión. No volver a crear el usuario si ya existe. Los datos de ejemplo son opcionales: `.\.venv\Scripts\python.exe manage.py shell -c "exec(open('cargar_demo.py', encoding='utf-8').read())"`.
+Usar la clave generada y la misma contraseña definida en SQL. Si MySQL escucha en 3307, cambiar `DB_PORT` a 3307. Guardar con Ctrl+S y cerrar el editor. Comprobar el archivo real sin mostrar contraseñas:
+
+```cmd
+findstr /B "DB_NAME= DB_USER= DB_HOST= DB_PORT=" .env
+```
+
+El nombre, el usuario, el host y el puerto deben coincidir con la conexión MySQL anterior.
+
+### 4. Migrar y ejecutar
+
+```cmd
+python manage.py migrate
+python manage.py check --database default
+python manage.py createsuperuser
+```
+
+Completar el usuario, correo opcional y contraseña cuando Django los solicite. Si la cuenta ya existe, no recrearla. A continuación:
+
+```cmd
+python manage.py runserver 127.0.0.1:8000
+```
+
+Abrir http://127.0.0.1:8000/ e iniciar sesión con la cuenta creada. Mantener CMD abierto mientras se usa el sitio. Para detener el servidor, presionar Ctrl+C.
+
+El inventario vacío es normal en una instalación nueva. Los datos de ejemplo son opcionales: `python manage.py shell -c "exec(open('cargar_demo.py', encoding='utf-8').read())"`.
+
+### 5. Comprobar la persistencia
+
+Registrar una bicicleta desde la interfaz. En otro CMD, conectar al mismo motor, puerto y base con la cuenta de aplicación:
+
+```cmd
+"C:\Program Files\MySQL\MySQL Server 8.4\bin\mysql.exe" -h 127.0.0.1 -P 3306 -u bikestore_user -p bikestore_db
+```
+
+```sql
+SELECT VERSION(), @@port, DATABASE();
+SELECT * FROM bicicletas_bicicleta;
+```
+
+Confirmar que la fila corresponde al registro web. Repetir la consulta después de editarlo y eliminarlo desde la interfaz. Utilizar una bicicleta de demostración y no mostrar credenciales ni tokens.
+
+## Errores frecuentes de instalación
+
+| Mensaje o síntoma | Comprobación |
+|---|---|
+| PowerShell bloquea `Activate.ps1` | Abrir CMD y ejecutar `.venv\Scripts\activate.bat`; no cambiar las políticas del equipo. |
+| MySQL 1045: Access denied | Revisar el usuario y puerto indicados en el error y en `.env`, la contraseña local y los permisos. No reinstalar MySQL por un error de credenciales. |
+| Los cambios de `.env` no se reflejan | Confirmar que se editó el archivo exacto, no `.env.example` ni `.env.txt`; guardar y repetir `findstr`. Si el archivo es correcto, comprobar si hay variables DB_* definidas en el entorno de CMD que tienen prioridad. |
+| No se puede conectar al servidor MySQL | Comprobar que el servicio oficial está iniciado y que el puerto es el del MySQL correcto (especialmente si coexiste XAMPP). |
+| Puerto web 8000 ocupado | Ejecutar `python manage.py runserver 127.0.0.1:8001` y usar esa URL también en Postman. |
+| No se puede crear la base de pruebas | Verificar el permiso sobre `test_bikestore_db`; no ejecutar la suite sobre una base de producción. |
 
 ## API REST
 
@@ -62,7 +142,7 @@ Abrir http://127.0.0.1:8000/ e iniciar sesión. No volver a crear el usuario si 
 | DELETE | /api/bicicletas/{id}/ | 204 |
 | POST | /api/logout/ | 204 |
 
-Enviar usuario y contraseña en JSON al login. Usar el token recibido en la cabecera `Authorization: Token CLAVE`. Sin token válido: 401; datos inválidos: 400; recurso inexistente: 404. La colección de Postman está en `postman/`. Configurar sus variables locales sin publicar credenciales.
+Enviar usuario y contraseña en JSON al login. Usar el token recibido en la cabecera `Authorization: Token CLAVE`. Sin token válido: 401; datos inválidos: 400; recurso inexistente: 404. Importar `postman/BikeStore_EVA04.postman_collection.json` en Postman. Configurar `base_url` con la URL del servidor y `username` y `password` con una cuenta local de prueba. Dejar `token` y `bicicleta_id` vacíos; se completan durante la ejecución. Con Django iniciado, ejecutar las 11 solicitudes en orden. No publicar ni sincronizar credenciales o tokens reales. Si el alta falla, detener la colección antes de operar con un ID previo.
 
 ## Arquitectura
 
@@ -89,12 +169,26 @@ Las sesiones web duran siete días y se almacenan en `django_session`, con un re
 
 ## Pruebas
 
-```powershell
-.\.venv\Scripts\python.exe manage.py makemigrations --check --dry-run
-.\.venv\Scripts\python.exe manage.py test --verbosity 2
+Con el entorno virtual activo y MySQL conectado:
+
+```cmd
+python manage.py check --database default
+python manage.py makemigrations --check --dry-run
+python manage.py test
 ```
 
-La versión funcional V7 anterior a las nuevas reglas de negocio fue validada sobre MySQL 8.4.13 y MariaDB 10.11.19: 46 pruebas Django, 12 aserciones de Postman y 18 pruebas de navegador aprobadas en cada motor. Consultar [auditoría](docs/AUDITORIA_EVA04.md), [control de evaluación](docs/CONTROL_EVA04.md) y [créditos de recursos](docs/CREDITOS_FOTOGRAFIA.md).
+Resultado de la instalación convencional desde GitHub del 16 de diciembre de 2026 sobre MySQL 8.4.13:
+
+| Verificación | Resultado |
+|---|---|
+| Instalación de dependencias / pip check | Sin incidencias |
+| Migraciones sobre una base vacía | 25 aplicadas |
+| Suite Django | 53/53 aprobadas (80,596 s) |
+| Auditoría funcional web, API y MySQL | 27/27 registros aprobados |
+| Colección Postman ejecutada con Newman | 11 solicitudes; 12/12 aserciones aprobadas |
+| Conservación de datos | Inventario previo intacto; sin registros temporales residuales |
+
+Las aserciones Postman forman parte de la auditoría funcional; los recuentos no son pruebas independientes acumulables. Estos resultados corresponden al equipo local validado y no sustituyen la demostración en otro computador. Consultar [auditoría](docs/AUDITORIA_EVA04.md), [control de evaluación](docs/CONTROL_EVA04.md) y [créditos de recursos](docs/CREDITOS_FOTOGRAFIA.md).
 
 No incluir `.env`, contraseñas ni tokens en Git. El servidor de desarrollo es exclusivamente para uso local.
 
