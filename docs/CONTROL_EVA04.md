@@ -1,4 +1,4 @@
-# BikeStore V7 — Control de entrega EVA04
+# BikeStore — Control de entrega EVA04
 
 ## Alcance y evidencia
 
@@ -8,14 +8,14 @@
 | TokenAuthentication | 8 | Obtener token por login API, enviar Authorization: Token, probar ausencia, invalidez y logout. |
 | Sesiones persistentes | 6 | Cerrar navegador y abrir; revocar segunda sesión desde otra ventana/perfil; comprobar tabla. |
 | Wrapper | 4 | Mostrar código con functools.wraps y redirección al login sin sesión. |
-| Validaciones | 4 | Precio cero, stock negativo, campos obligatorios; 400 en API sin persistencia. |
+| Validaciones | 4 | Precios y stock fuera de rango, duplicados, campos obligatorios; 400 en API sin persistencia. |
 | Modelos y MySQL | 3 | Mostrar migraciones, SELECT VERSION(), tablas y persistencia. Confirmar motor real: MariaDB no es idéntico a MySQL; la pauta pide MySQL. |
-| API REST | 9 | Postman GET lista/detalle, POST 201, PUT 200, DELETE 204, 404 y errores. |
-| Diseño | 4 | Navegar siete pantallas V7 con recursos locales y verificar móvil. |
+| API REST | 9 | Demostrar GET lista/detalle, POST 201, PUT 200, DELETE 204, 404 y errores; Postman es opcional. |
+| Diseño | 4 | Navegar las pantallas con recursos locales y verificar móvil. |
 | Git | 3 | Ramas por responsabilidad, commits publicados y merge; trabajo individual sujeto a confirmación del docente. |
 | Comprensión y defensa individual | 45 | Explicar implementación y responder dos preguntas del docente. |
 
-No equivale a nota obtenida. En la instalación local V7 se aprobaron 46/46 pruebas Django, 12/12 verificaciones Postman y 18/18 pruebas de extremo a extremo en Chromium. Se repitieron las tres suites con idénticos resultados sobre MySQL Community Server 8.4.13; 24 migraciones aplicadas desde cero y 13 tablas creadas. La defensa individual y la aceptación de la modalidad individual siguen pendientes. Véase docs/AUDITORIA_EVA04.md.
+No equivale a nota obtenida. La instalación convencional del 16 de diciembre de 2026 sobre MySQL Community Server 8.4.13 aplicó 25 migraciones desde una base vacía y aprobó las 53 pruebas Django. La auditoría posterior registró 27/27 entradas OK, incluidas 12/12 aserciones Postman, y comprobó el CRUD y las sesiones reales en MySQL sin alterar el inventario previo. Las evaluaciones de V7 (46 pruebas Django, 12 aserciones Postman y 18 pruebas Chromium) son antecedentes de la versión anterior. La defensa individual, la aceptación de esa modalidad y la ejecución en el computador de evaluación siguen pendientes. Véase [registro de auditoría](AUDITORIA_EVA04.md).
 
 ## Historial de previsualización V6 (anterior a la auditoría real V7)
 
@@ -28,10 +28,10 @@ No equivale a nota obtenida. En la instalación local V7 se aprobaron 46/46 prue
 ## Secuencia de demostración
 
 1. `python manage.py check --database default` y `python manage.py makemigrations --check --dry-run`.
-2. `python manage.py test --verbosity 2` (esperado: 46 pruebas aprobadas).
+2. `python manage.py test` (esperado: 53 pruebas aprobadas).
 3. Abrir el sitio; demostrar login, CRUD de un registro temporal y persistencia. Cerrar/abrir navegador y revocar otro acceso. Capturar evidencia sin credenciales ni tokens.
-4. Ejecutar la colección Postman en orden. Usar un registro de prueba y mostrarlo en la base de datos antes de eliminarlo.
-5. Mostrar versión del motor y tablas `auth_user`, `authtoken_token`, `django_session`, `bicicletas_bicicleta`, `bicicletas_sesionusuario`, sin mostrar valores sensibles. Para la demostración utilizar MySQL Community Server 8.4.13, motor validado y exigido por la pauta.
+4. Demostrar la API REST; si se dispone de Postman, ejecutar la colección en orden. Usar un registro de prueba y mostrarlo en la base de datos antes de eliminarlo.
+5. Mostrar `SELECT VERSION(), @@port, DATABASE();` y las tablas `auth_user`, `authtoken_token`, `django_session`, `bicicletas_bicicleta`, `bicicletas_sesionusuario`, sin mostrar valores sensibles. Para la demostración utilizar MySQL Community Server 8.4.13, motor validado y exigido por la pauta.
 6. Presentar ramas remotas y commits reales. Verificar que `.env` y `.venv` están ignorados. No inventar contribuciones.
 
 ## Defensa rápida
