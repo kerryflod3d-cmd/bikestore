@@ -15,6 +15,19 @@ Entorno validado en Windows x64: Python 3.14.4, MySQL Community Server 8.4.13 (p
 
 ## Instalación
 
+### Instalación guiada (Windows)
+
+1. Instalar Python 3.14 x64 con el lanzador `py`, y tener un servidor MySQL compatible iniciado. Se recomienda MySQL 8.4.13, que ya fue validado con la aplicación.
+2. Clonar el repositorio y abrir `INSTALAR.bat`. Instala las dependencias en `.venv`, solicita el puerto SQL y permite crear una base nueva con un usuario dedicado o usar una base dedicada existente. Solo solicita la cuenta administrativa de MySQL para crear una base nueva; no guarda esa contraseña. Si existe `.env`, lo conserva. Crea las tablas y, si hace falta, solicita crear el administrador web. La carga de seis bicicletas ficticias es opcional.
+3. Abrir `INICIAR.bat` para iniciar Django y abrir el navegador. Indica la URL real (8000 o el siguiente puerto libre entre 8000 y 8019); úsala también en Postman. Ctrl+C detiene únicamente Django.
+4. Abrir `MYSQL.bat` para consultar la misma base desde el cliente SQL nativo, con el usuario de BikeStore. Detecta el cliente junto al servidor o en ubicaciones habituales. Si no se encuentra, solicita la ruta de `mysql.exe`. No se guarda la contraseña administrativa; utiliza un archivo temporal de opciones para las credenciales de la aplicación y lo elimina al cerrar normalmente.
+
+Los lanzadores no instalan Python ni MySQL, no arrancan ni detienen servicios SQL, no requieren el portable y no cambian las vistas, modelos ni API. Para instalar dependencias se necesita acceso a PyPI o una caché/fuente local. Usar una base dedicada al proyecto; nunca una base de terceros. Si un servidor tiene varios puertos, elegir el correcto (por ejemplo, 3306 para una instalación estándar). Si MySQL rechaza la contraseña de administrador, verificar las credenciales; no se intenta restablecerlas. Si falla una creación SQL a mitad de camino, se muestran los nombres y se conservan los objetos creados para revisión; no se borran automáticamente.
+
+El usuario creado por el asistente tiene privilegios limitados a su base de aplicación. Para ejecutar la suite Django con una base de pruebas separada, un administrador deberá conceder adicionalmente los permisos del esquema de pruebas correspondiente, como en la instalación manual. No se necesita para ejecutar la aplicación.
+
+### Instalación manual (alternativa)
+
 Clonar el repositorio y abrir PowerShell en la carpeta que contiene `manage.py`.
 
 ```powershell
