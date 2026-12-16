@@ -79,6 +79,14 @@ Enviar usuario y contraseña en JSON al login. Usar el token recibido en la cabe
 
 Las sesiones web duran siete días y se almacenan en `django_session`, con un registro administrativo asociado al usuario. DRF utiliza un token opaco por cuenta, no JWT. El cierre de sesión web invalida el token de la cuenta; revocar otra sesión web solo invalida esa sesión concreta.
 
+## Reglas de negocio
+
+- Precio: $10.000 a $20.000.000 CLP enteros. Stock: 0 a 500 por referencia.
+- Marca y color: mínimo 2 caracteres; modelo: mínimo 1. Se normalizan espacios y se exige al menos un carácter alfanumérico. Descripción: hasta 1.000 caracteres.
+- Una referencia se identifica por marca, modelo, tipo, aro y color. La base de datos impide duplicados de esa combinación según su intercalación.
+- El inventario muestra precios con puntos y advierte cuando quedan entre 1 y 5 unidades.
+- Antes de actualizar una instalación existente, corregir registros incompatibles y resolver duplicados. La migración 0003 comprueba los datos antes de cambiar el esquema y no corrige ni elimina registros automáticamente. Detener Django y otras escrituras durante la migración.
+
 ## Pruebas
 
 ```powershell
@@ -86,7 +94,7 @@ Las sesiones web duran siete días y se almacenan en `django_session`, con un re
 .\.venv\Scripts\python.exe manage.py test --verbosity 2
 ```
 
-La versión funcional V7 fue validada sobre MySQL 8.4.13 y MariaDB 10.11.19: 46 pruebas Django, 12 aserciones de Postman y 18 pruebas de navegador aprobadas en cada motor. Consultar [auditoría](docs/AUDITORIA_EVA04.md), [control de evaluación](docs/CONTROL_EVA04.md) y [créditos de recursos](docs/CREDITOS_FOTOGRAFIA.md).
+La versión funcional V7 anterior a las nuevas reglas de negocio fue validada sobre MySQL 8.4.13 y MariaDB 10.11.19: 46 pruebas Django, 12 aserciones de Postman y 18 pruebas de navegador aprobadas en cada motor. Consultar [auditoría](docs/AUDITORIA_EVA04.md), [control de evaluación](docs/CONTROL_EVA04.md) y [créditos de recursos](docs/CREDITOS_FOTOGRAFIA.md).
 
 No incluir `.env`, contraseñas ni tokens en Git. El servidor de desarrollo es exclusivamente para uso local.
 

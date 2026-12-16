@@ -1,4 +1,5 @@
 from django.contrib import messages
+from django.db import IntegrityError, transaction
 from django.db.models import Q, Sum
 from django.shortcuts import get_object_or_404, redirect, render
 from django.views.decorators.http import require_http_methods
@@ -6,6 +7,19 @@ from django.views.decorators.http import require_http_methods
 from .decorators import sesion_requerida
 from .forms import BicicletaCrearForm, BicicletaEditarForm
 from .models import Bicicleta
+from .validators import MENSAJE_DUPLICADO
+
+
+def guardar_formulario(form):
+    try:
+        with transaction.atomic():
+            form.save()
+        return True
+    except IntegrityError as exc:
+        if exc.args and exc.args[0] == 1062:
+            form.add_error(None, MENSAJE_DUPLICADO)
+            return False
+        raise
 
 
 @sesion_requerida
@@ -46,8 +60,7 @@ def crear(request):
     if request.method == "POST":
         form = BicicletaCrearForm(request.POST)
         # Solo se persisten datos que superan las validaciones del formulario.
-        if form.is_valid():
-            form.save()
+        if form.is_valid() and guardar_formulario(form):
             messages.success(request, "Bicicleta registrada correctamente.")
             return redirect("bicicletas:listar")
     else:
@@ -62,8 +75,7 @@ def editar(request, pk):
     if request.method == "POST":
         # instance permite actualizar la bicicleta existente en vez de crear otra.
         form = BicicletaEditarForm(request.POST, instance=bicicleta)
-        if form.is_valid():
-            form.save()
+        if form.is_valid() and guardar_formulario(form):
             messages.success(request, "Bicicleta actualizada correctamente.")
             return redirect("bicicletas:listar")
     else:
