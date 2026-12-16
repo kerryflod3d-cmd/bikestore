@@ -57,7 +57,7 @@ def config():
 
 
 def connect(values, database=True):
-    kwargs = dict(host="127.0.0.1", port=local_port(values["DB_PORT"]),
+    kwargs = dict(host=values.get("DB_HOST", "127.0.0.1"), port=local_port(values["DB_PORT"]),
                   user=values["DB_USER"], passwd=values["DB_PASSWORD"],
                   charset="utf8mb4", connect_timeout=5)
     if database:
@@ -127,7 +127,7 @@ def new_config():
                      DB_PASSWORD=getpass.getpass("Contrasena administrativa de MySQL: "))
         conn = connect(admin, database=False)
         username = "bike" + secrets.token_hex(5)
-        password = secrets.token_urlsafe(24)
+        password = secrets.token_urlsafe(24) + "Aa1!"
         try:
             with conn.cursor() as cur:
                 cur.execute("SELECT VERSION(), @@port")
@@ -141,12 +141,12 @@ def new_config():
                     raise RuntimeError("Esa base ya existe. No se reutiliza ni sobrescribe.")
                 # MySQL aplica DDL de manera implicita. Si hay un error parcial,
                 # no se borra ningun objeto ni se cambia un usuario existente.
-                cur.execute(f"CREATE DATABASE {database} CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci")
+                cur.execute(f"CREATE DATABASE `{database}` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci")
                 print(f"Base creada: {database}")
                 cur.execute("CREATE USER %s@%s IDENTIFIED BY %s",
                             (username, "127.0.0.1", password))
                 print(f"Usuario dedicado creado: {username}")
-                cur.execute(f"GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, DROP, INDEX, REFERENCES ON {database}.* TO %s@%s",
+                cur.execute(f"GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, DROP, INDEX, REFERENCES ON `{database}`.* TO %s@%s",
                             (username, "127.0.0.1"))
                 conn.commit()
         finally:
@@ -173,7 +173,7 @@ def install():
     existing = ENV.exists()
     values = config() if existing else new_config()
     verify(values)
-    if existing and not yes("Usar la configuracion existente y aplicar migraciones", True):
+    if not yes("Aplicar migraciones a la base identificada arriba", True):
         raise RuntimeError("Operacion cancelada. .env intacto.")
     manage("check", "--database", "default")
     manage("makemigrations", "--check", "--dry-run")
@@ -285,7 +285,7 @@ def mysql_console():
     with tempfile.TemporaryDirectory(prefix="bikestore-sql-") as tmp:
         defaults = Path(tmp) / "client.cnf"
         defaults.write_text("[client]\n" + "\n".join([
-            "protocol=TCP", "host=127.0.0.1",
+            "protocol=TCP", "host=" + values["DB_HOST"],
             "port=" + values["DB_PORT"],
             "user=" + option(values["DB_USER"]),
             "password=" + option(values["DB_PASSWORD"]),
