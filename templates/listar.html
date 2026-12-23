@@ -1,29 +1,39 @@
-{% extends 'base.html' %}
-{% block title %}Inventario{% endblock %}
+{% extends 'base.html' %}{% load bike_format %}
+{% block title %}Inventario{% endblock %}{% block breadcrumb %}Inventario{% endblock %}
 {% block content %}
-<div class="page-heading">
-    <div><p class="eyebrow">ADMINISTRACIÓN / INVENTARIO</p><h1>Inventario de bicicletas</h1><p>Consulta y administra todos los registros de la tienda.</p></div>
-    <a class="btn primary" href="{% url 'bicicletas:crear' %}">+ Nueva bicicleta</a>
-</div>
-<section class="panel">
-    <form class="filters" method="get" action="{% url 'bicicletas:listar' %}">
-        <div class="filter-search"><label for="buscar">Buscar marca o modelo</label><input id="buscar" type="search" name="q" value="{{ buscar }}" placeholder="Ej. Trek, Marlin"></div>
-        <div><label for="tipo">Tipo</label><select id="tipo" name="tipo"><option value="">Todos los tipos</option>{% for valor, nombre in tipos %}<option value="{{ valor }}" {% if tipo == valor %}selected{% endif %}>{{ nombre }}</option>{% endfor %}</select></div>
-        <div class="actions"><button class="btn secondary" type="submit">Buscar</button><a class="btn plain" href="{% url 'bicicletas:listar' %}">Limpiar</a></div>
-    </form>
-    <div class="table-meta">{{ bicicletas|length }} registro{{ bicicletas|length|pluralize }}</div>
+<div class="page-heading"><div><h1>Inventario de bicicletas</h1><p>Consulta y administra tus referencias.</p></div><a class="btn primary page-cta" href="{% url 'bicicletas:crear' %}?{{ return_encoded }}">+ Nueva bicicleta</a></div>
+<section class="panel inventory-panel">
+  <div class="panel-heading"><div><h2>Catálogo</h2><p>Encuentra referencias por sus características y existencias.</p></div><a class="btn secondary" id="export-all" href="{% url 'bicicletas:exportar' %}?{{ query }}">↓ Exportar CSV</a></div>
+  <form class="filters filters-r3" id="inventory-filters" method="get" action="{% url 'bicicletas:listar' %}">
+    <div class="search-field"><label for="buscar">Buscar bicicleta</label><input id="buscar" type="search" name="q" maxlength="100" value="{{ buscar }}" placeholder="Marca, modelo o color"></div>
+    <div><label for="tipo">Categoría</label><select id="tipo" name="tipo"><option value="">Todas</option>{% for k,v in tipos %}<option value="{{ k }}" {% if tipo == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+    <div><label for="estado">Disponibilidad</label><select id="estado" name="estado"><option value="">Todas</option>{% for k,v in estados %}<option value="{{ k }}" {% if estado == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+    <div><label for="orden">Ordenar</label><select id="orden" name="orden"><option value="marca" {% if orden == 'marca' %}selected{% endif %}>Marca A–Z</option><option value="marca_desc" {% if orden == 'marca_desc' %}selected{% endif %}>Marca Z–A</option><option value="recientes" {% if orden == 'recientes' %}selected{% endif %}>Más recientes</option><option value="precio_asc" {% if orden == 'precio_asc' %}selected{% endif %}>Menor precio</option><option value="precio_desc" {% if orden == 'precio_desc' %}selected{% endif %}>Mayor precio</option><option value="stock" {% if orden == 'stock' %}selected{% endif %}>Menor stock</option><option value="stock_desc" {% if orden == 'stock_desc' %}selected{% endif %}>Mayor stock</option></select></div>
+    <details class="advanced-filters" {% if marca or color or aro or precio_min or precio_max %}open{% endif %}>
+      <summary>Filtros avanzados</summary><div class="advanced-grid">
+      <div><label for="marca">Marca</label><select name="marca" id="marca"><option value="">Todas</option>{% for m in marcas %}<option value="{{ m }}" {% if marca == m %}selected{% endif %}>{{ m }}</option>{% endfor %}</select></div>
+      <div><label for="color">Color</label><input name="color" id="color" maxlength="50" value="{{ color }}" placeholder="Ej. Negro"></div>
+      <div><label for="aro">Aro</label><select name="aro" id="aro"><option value="">Todos</option>{% for k,v in aros %}<option value="{{ k }}" {% if aro == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div>
+      <div><label for="precio_min">Precio mín. CLP</label><input id="precio_min" name="precio_min" type="number" min="1" max="9999999999" value="{{ precio_min|default_if_none:'' }}" placeholder="Desde"></div>
+      <div><label for="precio_max">Precio máx. CLP</label><input id="precio_max" name="precio_max" type="number" min="1" max="9999999999" value="{{ precio_max|default_if_none:'' }}" placeholder="Hasta"></div>
+      </div>
+    </details>
+    <div class="filter-actions"><button class="btn primary" type="submit">Buscar</button><a href="{% url 'bicicletas:listar' %}" class="btn secondary">Limpiar</a></div>
+    <input type="hidden" name="vista" value="{{ vista }}"><input type="hidden" name="size" value="{{ size }}">
+  </form>
+  <div id="inventory-results" aria-live="polite" aria-busy="false">
+    <div class="result-bar"><div class="result-metrics"><div><span>Referencias</span><strong>{{ page.paginator.count|floatformat:"0g" }}</strong></div><div><span>Unidades</span><strong>{{ summary.units|default:0|floatformat:"0g" }}</strong></div><div><span>Valor a precio de venta</span><strong>{{ summary.value|default:0|clp }}</strong></div></div><div class="view-switch"><a class="btn small {% if vista == 'tabla' %}primary{% else %}secondary{% endif %}" href="?{{ query }}&amp;vista=tabla&amp;page={{ page.number }}" {% if vista == 'tabla' %}aria-current="true"{% endif %}>Tabla</a><a class="btn small {% if vista == 'tarjetas' %}primary{% else %}secondary{% endif %}" href="?{{ query }}&amp;vista=tarjetas&amp;page={{ page.number }}" {% if vista == 'tarjetas' %}aria-current="true"{% endif %}>Tarjetas</a></div></div>
     {% if bicicletas %}
-    <div class="table-scroll"><table>
-        <thead><tr><th scope="col">Marca / modelo</th><th scope="col">Tipo</th><th scope="col">Aro / color</th><th scope="col">Precio</th><th scope="col">Stock</th><th scope="col">Acciones</th></tr></thead>
-        <tbody>{% for bici in bicicletas %}<tr>
-            <td><strong>{{ bici.marca }} {{ bici.modelo }}</strong>{% if bici.descripcion %}<small class="muted block description">{{ bici.descripcion }}</small>{% endif %}</td>
-            <td>{{ bici.get_tipo_display }}</td><td>{{ bici.aro }}″<small class="muted block">{{ bici.color }}</small></td><td class="numeric">${{ bici.precio|floatformat:"0g" }}</td>
-            <td>{% if bici.stock %}<span class="status available">{{ bici.stock }} uds.</span>{% else %}<span class="status unavailable">Sin stock</span>{% endif %}</td>
-            <td><div class="row-actions"><a class="btn small secondary" href="{% url 'bicicletas:editar' bici.pk %}" aria-label="Editar {{ bici }}">Editar</a><a class="btn small danger-outline" href="{% url 'bicicletas:eliminar' bici.pk %}" aria-label="Eliminar {{ bici }}">Eliminar</a></div></td>
-        </tr>{% endfor %}</tbody>
+    <div class="selection-bar"><form id="selected-export" method="get" action="{% url 'bicicletas:exportar' %}"><input type="hidden" name="selected" value="1"><button class="btn small secondary" type="submit">Exportar selección</button></form><span id="selected-count" class="muted">Selecciona referencias de esta página.</span></div>
+    {% if vista == 'tabla' %}
+    <div class="table-scroll"><table class="inventory-table"><thead><tr><th><input class="check-input" type="checkbox" id="select-all" aria-label="Seleccionar todas las referencias de esta página"></th><th><a href="?{{ marca_sort }}">Bicicleta ↕</a></th><th>Categoría</th><th>Aro / color</th><th><a href="?{{ price_sort }}">Precio CLP ↕</a></th><th><a href="?{{ stock_sort }}">Stock ↕</a></th><th>Acciones</th></tr></thead>
+      <tbody>{% for b in bicicletas %}<tr><td class="selection-cell"><input type="checkbox" class="check-input reference-select" name="id" value="{{ b.pk }}" form="selected-export" aria-label="Seleccionar {{ b }}"></td><td><a class="product-cell" href="{% url 'bicicletas:detalle' b.pk %}?{{ return_encoded }}">{% include 'bike_icon.html' %}<span><strong>{{ b.marca }} {{ b.modelo }}</strong><small>Ref. #{{ b.pk }}</small></span></a></td><td data-label="Categoría">{{ b.get_tipo_display }}</td><td data-label="Aro / color">{{ b.aro }}″<small class="muted block">{{ b.color }}</small></td><td class="numeric" data-label="Precio CLP">{{ b.precio|clp }}</td><td data-label="Stock">{% include 'stock.html' %}</td><td data-label="Acciones"><div class="row-actions"><a href="{% url 'bicicletas:editar' b.pk %}?{{ return_encoded }}" class="btn small secondary" aria-label="Editar {{ b }}">Editar</a><a href="{% url 'bicicletas:eliminar' b.pk %}?{{ return_encoded }}" class="btn small danger-outline" aria-label="Eliminar {{ b }}">Eliminar</a></div></td></tr>{% endfor %}</tbody>
     </table></div>
     {% else %}
-        <div class="empty"><h3>No se encontraron bicicletas</h3>{% if buscar or tipo %}<p>Prueba con otra búsqueda o elimina los filtros.</p><a class="btn secondary" href="{% url 'bicicletas:listar' %}">Ver inventario completo</a>{% else %}<p>Agrega una bicicleta para empezar a gestionar el inventario.</p><a class="btn primary" href="{% url 'bicicletas:crear' %}">Registrar bicicleta</a>{% endif %}</div>
+    <div class="catalog-grid">{% for b in bicicletas %}<article class="catalog-card"><div class="catalog-top">{% include 'bike_icon.html' %}<input type="checkbox" class="check-input reference-select" name="id" value="{{ b.pk }}" form="selected-export" aria-label="Seleccionar {{ b }}"></div><a href="{% url 'bicicletas:detalle' b.pk %}?{{ return_encoded }}"><h3>{{ b.marca }} {{ b.modelo }}</h3></a><p>{{ b.get_tipo_display }} · Aro {{ b.aro }} · {{ b.color }}</p><strong class="catalog-price">{{ b.precio|clp }}</strong>{% include 'stock.html' %}<div class="row-actions"><a class="btn small secondary" href="{% url 'bicicletas:detalle' b.pk %}?{{ return_encoded }}">Ver ficha</a><a class="btn small secondary" href="{% url 'bicicletas:editar' b.pk %}?{{ return_encoded }}">Editar</a><a class="btn small danger-outline" href="{% url 'bicicletas:eliminar' b.pk %}?{{ return_encoded }}">Eliminar</a></div></article>{% endfor %}</div>
     {% endif %}
+    <div class="pagination"><span>Mostrando {{ page.start_index }}–{{ page.end_index }} de {{ page.paginator.count }}</span><nav aria-label="Paginación">{% if page.has_previous %}<a class="btn secondary small" href="?{{ query }}&amp;page={{ page.previous_page_number }}">← Anterior</a>{% endif %}<span>Página {{ page.number }} de {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="btn secondary small" href="?{{ query }}&amp;page={{ page.next_page_number }}">Siguiente →</a>{% endif %}</nav><div class="page-size"><span>Filas:</span>{% for n in sizes %}<a href="?{{ query }}&amp;size={{ n }}" {% if size == n %}aria-current="true" class="current"{% endif %}>{{ n }}</a>{% endfor %}</div></div>
+    {% else %}<div class="empty"><h3>No se encontraron bicicletas</h3><p>Cambia los filtros o registra una nueva referencia.</p><a class="btn primary" href="{% url 'bicicletas:listar' %}">Limpiar filtros</a><a class="btn secondary" href="{% url 'bicicletas:crear' %}?{{ return_encoded }}">Registrar bicicleta</a></div>{% endif %}
+  </div>
 </section>
 {% endblock %}

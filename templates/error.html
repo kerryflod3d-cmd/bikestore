@@ -1,0 +1,2 @@
+{% extends 'base.html' %}{% block title %}{{ codigo }}{% endblock %}{% block breadcrumb %}Aviso{% endblock %}
+{% block content %}<section class="panel error-page"><strong>{{ codigo }}</strong><h1>{{ titulo }}</h1><p>{{ detalle }}</p><a class="btn primary" href="{% url 'bicicletas:inicio' %}">Volver al panel</a></section>{% endblock %}
