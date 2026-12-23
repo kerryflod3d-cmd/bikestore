@@ -1,0 +1,50 @@
+[
+  {
+    "caso": "Acceso por teclado al contenido",
+    "resultado": "OK"
+  },
+  {
+    "caso": "Navegación plegable accesible",
+    "resultado": "OK"
+  },
+  {
+    "caso": "Búsqueda instantánea",
+    "resultado": "OK"
+  },
+  {
+    "caso": "Exportación de selección",
+    "resultado": "OK"
+  },
+  {
+    "caso": "Vista de tarjetas conserva filtro",
+    "resultado": "OK"
+  },
+  {
+    "caso": "Paginación configurable",
+    "resultado": "OK"
+  },
+  {
+    "caso": "Recuperación de borrador",
+    "resultado": "OK"
+  },
+  {
+    "caso": "Retorno a filtros y presentación",
+    "resultado": "OK"
+  },
+  {
+    "caso": "Conflicto conserva datos y compara versiones",
+    "resultado": "OK"
+  },
+  {
+    "caso": "Resolución explícita del conflicto",
+    "resultado": "OK"
+  },
+  {
+    "caso": "Diagnóstico distingue motor de pruebas",
+    "resultado": "OK"
+  },
+  {
+    "caso": "Sin excepciones JavaScript",
+    "resultado": "OK"
+  }
+]

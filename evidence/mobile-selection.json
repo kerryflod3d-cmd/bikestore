@@ -1,0 +1,16 @@
+{
+  "caso": "Separaci\u00f3n checkbox/pictograma m\u00f3vil",
+  "resultado": "OK",
+  "checkbox": {
+    "x": 27.5,
+    "y": 1105.453125,
+    "width": 19,
+    "height": 19
+  },
+  "icono": {
+    "x": 57,
+    "y": 1105.953125,
+    "width": 39,
+    "height": 39
+  }
+}

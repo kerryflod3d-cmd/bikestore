@@ -1,0 +1,242 @@
+[
+  {
+    "screen": "desktop",
+    "path": "/",
+    "status": 200,
+    "width": 1440,
+    "viewport": 1440,
+    "h1": "Panel general"
+  },
+  {
+    "screen": "desktop",
+    "path": "/bicicletas/",
+    "status": 200,
+    "width": 1440,
+    "viewport": 1440,
+    "h1": "Inventario de bicicletas"
+  },
+  {
+    "screen": "desktop",
+    "path": "/bicicletas/nueva/",
+    "status": 200,
+    "width": 1440,
+    "viewport": 1440,
+    "h1": "Registrar bicicleta"
+  },
+  {
+    "screen": "desktop",
+    "path": "/bicicletas/1/editar/",
+    "status": 200,
+    "width": 1440,
+    "viewport": 1440,
+    "h1": "Editar bicicleta"
+  },
+  {
+    "screen": "desktop",
+    "path": "/bicicletas/1/",
+    "status": 200,
+    "width": 1440,
+    "viewport": 1440,
+    "h1": "Ficha de bicicleta"
+  },
+  {
+    "screen": "desktop",
+    "path": "/bicicletas/1/eliminar/",
+    "status": 200,
+    "width": 1440,
+    "viewport": 1440,
+    "h1": "Eliminar bicicleta"
+  },
+  {
+    "screen": "desktop",
+    "path": "/integracion/",
+    "status": 200,
+    "width": 1440,
+    "viewport": 1440,
+    "h1": "API REST"
+  },
+  {
+    "screen": "desktop",
+    "path": "/historial/",
+    "status": 200,
+    "width": 1440,
+    "viewport": 1440,
+    "h1": "Historial de operaciones"
+  },
+  {
+    "screen": "desktop",
+    "path": "/diagnostico/",
+    "status": 200,
+    "width": 1440,
+    "viewport": 1440,
+    "h1": "Diagnóstico del sistema"
+  },
+  {
+    "screen": "desktop",
+    "path": "/bicicletas/?vista=tarjetas",
+    "status": 200,
+    "width": 1440,
+    "viewport": 1440,
+    "h1": "Inventario de bicicletas"
+  },
+  {
+    "screen": "mobile",
+    "path": "/",
+    "status": 200,
+    "width": 390,
+    "viewport": 390,
+    "h1": "Panel general"
+  },
+  {
+    "screen": "mobile",
+    "path": "/bicicletas/",
+    "status": 200,
+    "width": 390,
+    "viewport": 390,
+    "h1": "Inventario de bicicletas"
+  },
+  {
+    "screen": "mobile",
+    "path": "/bicicletas/nueva/",
+    "status": 200,
+    "width": 390,
+    "viewport": 390,
+    "h1": "Registrar bicicleta"
+  },
+  {
+    "screen": "mobile",
+    "path": "/bicicletas/1/editar/",
+    "status": 200,
+    "width": 390,
+    "viewport": 390,
+    "h1": "Editar bicicleta"
+  },
+  {
+    "screen": "mobile",
+    "path": "/bicicletas/1/",
+    "status": 200,
+    "width": 390,
+    "viewport": 390,
+    "h1": "Ficha de bicicleta"
+  },
+  {
+    "screen": "mobile",
+    "path": "/bicicletas/1/eliminar/",
+    "status": 200,
+    "width": 390,
+    "viewport": 390,
+    "h1": "Eliminar bicicleta"
+  },
+  {
+    "screen": "mobile",
+    "path": "/integracion/",
+    "status": 200,
+    "width": 390,
+    "viewport": 390,
+    "h1": "API REST"
+  },
+  {
+    "screen": "mobile",
+    "path": "/historial/",
+    "status": 200,
+    "width": 390,
+    "viewport": 390,
+    "h1": "Historial de operaciones"
+  },
+  {
+    "screen": "mobile",
+    "path": "/diagnostico/",
+    "status": 200,
+    "width": 390,
+    "viewport": 390,
+    "h1": "Diagnóstico del sistema"
+  },
+  {
+    "screen": "mobile",
+    "path": "/bicicletas/?vista=tarjetas",
+    "status": 200,
+    "width": 390,
+    "viewport": 390,
+    "h1": "Inventario de bicicletas"
+  },
+  {
+    "screen": "tablet",
+    "path": "/",
+    "status": 200,
+    "width": 768,
+    "viewport": 768,
+    "h1": "Panel general"
+  },
+  {
+    "screen": "tablet",
+    "path": "/bicicletas/",
+    "status": 200,
+    "width": 768,
+    "viewport": 768,
+    "h1": "Inventario de bicicletas"
+  },
+  {
+    "screen": "tablet",
+    "path": "/bicicletas/nueva/",
+    "status": 200,
+    "width": 768,
+    "viewport": 768,
+    "h1": "Registrar bicicleta"
+  },
+  {
+    "screen": "tablet",
+    "path": "/bicicletas/1/editar/",
+    "status": 200,
+    "width": 768,
+    "viewport": 768,
+    "h1": "Editar bicicleta"
+  },
+  {
+    "screen": "tablet",
+    "path": "/bicicletas/1/",
+    "status": 200,
+    "width": 768,
+    "viewport": 768,
+    "h1": "Ficha de bicicleta"
+  },
+  {
+    "screen": "tablet",
+    "path": "/bicicletas/1/eliminar/",
+    "status": 200,
+    "width": 768,
+    "viewport": 768,
+    "h1": "Eliminar bicicleta"
+  },
+  {
+    "screen": "tablet",
+    "path": "/integracion/",
+    "status": 200,
+    "width": 768,
+    "viewport": 768,
+    "h1": "API REST"
+  },
+  {
+    "screen": "tablet",
+    "path": "/historial/",
+    "status": 200,
+    "width": 768,
+    "viewport": 768,
+    "h1": "Historial de operaciones"
+  },
+  {
+    "screen": "tablet",
+    "path": "/diagnostico/",
+    "status": 200,
+    "width": 768,
+    "viewport": 768,
+    "h1": "Diagnóstico del sistema"
+  },
+  {
+    "screen": "tablet",
+    "path": "/bicicletas/?vista=tarjetas",
+    "status": 200,
+    "width": 768,
+    "viewport": 768,
+    "h1": "Inventario de bicicletas"
+  }
+]
