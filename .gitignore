@@ -1,5 +1,6 @@
 # Entornos virtuales
 .venv/
+.venv-qa/
 venv/
 
 # Credenciales
@@ -22,3 +23,10 @@ Thumbs.db
 
 # Archivos temporales
 *.log
+
+staticfiles/
+
+# Artefactos de distribución (ZIP de entrega)
+wheels/
+evidence/*.png
+*.zip
