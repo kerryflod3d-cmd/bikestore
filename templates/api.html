@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% block title %}API REST{% endblock %}{% block breadcrumb %}API REST{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>API REST</h1><p>Contrato de integración para el inventario local.</p></div><a class="btn primary" href="{% url 'bicicletas:api_coleccion' %}" target="_blank" rel="noopener">Consultar JSON ↗</a></div>
+<section class="panel"><div class="panel-heading"><div><h2>Rutas disponibles</h2><p>Solicitudes y respuestas JSON sobre datos persistidos.</p></div></div><div class="table-scroll"><table class="api-table"><thead><tr><th>Método</th><th>Ruta</th><th>Operación</th><th>Éxito</th></tr></thead><tbody>
+<tr><td><span class="http get">GET</span></td><td data-label="Ruta"><code>/api/bicicletas/</code></td><td data-label="Operación">Listado paginado</td><td data-label="Éxito">200</td></tr>
+<tr><td><span class="http post">POST</span></td><td data-label="Ruta"><code>/api/bicicletas/</code></td><td data-label="Operación">Crear referencia</td><td data-label="Éxito">201</td></tr>
+<tr><td><span class="http get">GET</span></td><td data-label="Ruta"><code>/api/bicicletas/{id}/</code></td><td data-label="Operación">Consultar referencia</td><td data-label="Éxito">200</td></tr>
+<tr><td><span class="http put">PUT</span></td><td data-label="Ruta"><code>/api/bicicletas/{id}/</code></td><td data-label="Operación">Reemplazar campos</td><td data-label="Éxito">200</td></tr>
+<tr><td><span class="http patch">PATCH</span></td><td data-label="Ruta"><code>/api/bicicletas/{id}/</code></td><td data-label="Operación">Actualizar parcialmente</td><td data-label="Éxito">200</td></tr>
+<tr><td><span class="http delete">DELETE</span></td><td data-label="Ruta"><code>/api/bicicletas/{id}/</code></td><td data-label="Operación">Eliminar referencia</td><td data-label="Éxito">204</td></tr>
+<tr><td><span class="http">OPTIONS</span></td><td data-label="Ruta"><code>/api/bicicletas/</code></td><td data-label="Operación">Métodos permitidos</td><td data-label="Éxito">204</td></tr>
+</tbody></table></div></section>
+<div class="dashboard-grid"><section class="panel advice"><h2>Ejemplo de creación</h2><pre>{
+  "marca": "Trek",
+  "modelo": "Marlin 5",
+  "tipo": "mtb",
+  "aro": "29",
+  "color": "Negro",
+  "precio": 399990,
+  "stock": 5,
+  "descripcion": ""
+}</pre></section><section class="panel advice"><h2>Validación y seguridad</h2><p>Para escribir, obtén primero una cookie CSRF mediante GET y envía su valor en el encabezado X-CSRFToken. Las escrituras JSON requieren Content-Type: application/json. Antes de PUT, PATCH o DELETE, lee la referencia y copia su encabezado ETag en If-Match. Una actualización efectiva cambia el ETag; si no cambia ningún campo, se conserva. Para POST, una clave UUID opcional en Idempotency-Key permite repetir el mismo cuerpo sin duplicar la escritura. Una clave reutilizada con otro cuerpo devuelve 409.</p><ul><li>400: datos inválidos</li><li>403: CSRF no válido</li><li>404: referencia inexistente</li><li>405: método no admitido</li><li>409: duplicado que necesita confirmación</li><li>412 / 428: versión antigua o precondición ausente</li><li>413 / 415: tamaño o formato no admitido</li><li>503: motor de datos no disponible</li></ul><p>Interfaz local de demostración, sin autenticación por requisito de evaluación.</p></section></div>
+{% endblock %}

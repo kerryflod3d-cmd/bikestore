@@ -1,13 +1,13 @@
 {% extends 'base.html' %}
-{% block title %}Registrar bicicleta{% endblock %}
+{% block title %}Registrar bicicleta{% endblock %}{% block breadcrumb %}Nueva bicicleta{% endblock %}
 {% block content %}
-<div class="page-heading"><div><a class="text-link" href="{% url 'bicicletas:listar' %}">← Volver al inventario</a><h1>Registrar bicicleta</h1><p>Agrega un nuevo modelo y su cantidad disponible.</p></div></div>
-<section class="panel form-panel">
-    <div class="panel-heading"><div><p class="eyebrow">NUEVO REGISTRO</p><h2>Datos de la bicicleta</h2></div><small class="muted">* Campos obligatorios</small></div>
-    <form method="post" class="record-form">
-        {% csrf_token %}
-        {% include 'campos_formulario.html' %}
-        <div class="form-actions"><a class="btn secondary" href="{% url 'bicicletas:listar' %}">Cancelar</a><button class="btn primary" type="submit">Registrar bicicleta</button></div>
-    </form>
+<a class="back-link" href="{{ return_to }}">← Volver al inventario</a>
+<div class="page-heading"><div><h1>Registrar bicicleta</h1><p>{% if copied %}Revisa los datos copiados; el stock comienza en cero.{% else %}Incorpora una referencia nueva a tu catálogo.{% endif %}</p></div></div>
+<div class="form-layout">
+<section class="panel form-panel"><div class="panel-heading"><div><h2>Datos de la bicicleta</h2><p>Completa las características y las existencias.</p></div><span class="muted">* Obligatorio</span></div>
+<form method="post" data-api="{% url 'bicicletas:api_coleccion' %}" data-method="POST" data-redirect="{{ return_to }}" class="record-form" data-draft="crear">{% csrf_token %}<input type="hidden" name="next" value="{{ return_to }}"><input type="hidden" name="operation_key" value="{{ operation_key }}"><div class="api-alert" role="alert" hidden></div><div class="conflict-box" hidden></div>{% include 'campos_formulario.html' %}{% include 'form_tools.html' %}
+<div class="duplicate-check" {% if not duplicate %}hidden{% endif %} id="duplicate-check"><p>{{ duplicate|default:"Ya existe una referencia con estas características." }}</p><label><input type="checkbox" name="confirmar_duplicado" value="1"> Registrar otra referencia de todas formas</label></div>{% if operation_error %}<div class="form-alert">{{ operation_error }} <a href="{% url 'bicicletas:crear' %}">Iniciar un registro nuevo</a></div>{% endif %}<div class="form-actions"><a class="btn secondary" href="{{ return_to }}">Cancelar</a><button class="btn primary" type="submit">Registrar bicicleta →</button><button class="btn secondary" type="submit" name="continuar" value="1">Guardar y registrar otra</button></div></form>
 </section>
+<aside class="form-aside"><div class="image-card" aria-hidden="true"></div><div class="panel advice"><h2>Antes de registrar</h2><ul><li>El precio se registra en pesos chilenos, sin decimales.</li><li>El stock corresponde a las unidades disponibles de este modelo.</li><li>El color y el tamaño de aro ayudan a identificar cada referencia.</li></ul></div></aside>
+</div>
 {% endblock %}

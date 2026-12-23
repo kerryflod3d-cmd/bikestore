@@ -1,0 +1,14 @@
+{% extends 'base.html' %}{% load bike_format %}{% block title %}Historial{% endblock %}{% block breadcrumb %}Historial{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>Historial de operaciones</h1><p>Consulta las modificaciones realizadas desde la aplicación.</p></div></div>
+<section class="panel"><div class="panel-heading"><div><h2>Actividad registrada</h2><p>{{ page.paginator.count }} {% if page.paginator.count == 1 %}operación{% else %}operaciones{% endif %}</p></div></div>
+<form method="get" class="history-filter"><div><label for="history-q">Buscar referencia</label><input name="q" id="history-q" value="{{ q }}" maxlength="100" placeholder="Marca o modelo"></div><div><label for="history-ref">ID de referencia</label><input type="number" name="ref" id="history-ref" min="1" value="{{ ref }}"></div><div><label for="accion">Tipo de operación</label><select id="accion" name="accion"><option value="">Todas las operaciones</option>{% for k,v in acciones %}<option value="{{ k }}" {% if accion == k %}selected{% endif %}>{{ v }}</option>{% endfor %}</select></div><button type="submit" class="btn primary">Filtrar</button><a class="btn secondary" href="{% url 'bicicletas:historial' %}">Limpiar</a></form>
+{% if page.object_list %}
+<div class="history-list">{% for op in page.object_list %}
+<details class="history-entry"><summary><span class="history-action {{ op.accion }}">{{ op.get_accion_display }}</span><span><strong>{{ op.nombre }}</strong><small>Referencia #{{ op.referencia }} · {{ op.get_origen_display }}</small></span><time>{{ op.fecha|date:"d/m/Y H:i" }}</time><span class="caret" aria-hidden="true">⌄</span></summary>
+<div class="history-detail changes"><div class="changes-table"><h3>Campos modificados</h3>{% for c in op.cambios %}<div class="diff-row"><strong>{{ c.campo }}</strong><span class="old-value"><small>Antes</small>{{ c.antes|default_if_none:"—" }}</span><span class="new-value"><small>Después</small>{{ c.despues|default_if_none:"—" }}</span></div>{% empty %}<p>Sin cambios en los campos de inventario.</p>{% endfor %}</div></div>
+</details>{% endfor %}</div>
+<div class="pagination"><span>Mostrando {{ page.start_index }}–{{ page.end_index }} de {{ page.paginator.count }}</span><nav aria-label="Paginación">{% if page.has_previous %}<a class="btn small secondary" href="?{{ query }}&amp;page={{ page.previous_page_number }}">← Anterior</a>{% endif %}<span>Página {{ page.number }} de {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a class="btn small secondary" href="?{{ query }}&amp;page={{ page.next_page_number }}">Siguiente →</a>{% endif %}</nav></div>
+{% else %}<div class="empty"><h3>No hay operaciones registradas</h3><p>Las creaciones, ediciones y eliminaciones aparecerán aquí.</p></div>{% endif %}
+</section>
+{% endblock %}

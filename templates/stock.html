@@ -1,0 +1,1 @@
+{% if b.stock == 0 %}<span class="status unavailable"><i></i>Agotado</span>{% elif b.stock < 4 %}<span class="status low"><i></i>{{ b.stock }} uds.</span>{% else %}<span class="status available"><i></i>{{ b.stock }} uds.</span>{% endif %}
