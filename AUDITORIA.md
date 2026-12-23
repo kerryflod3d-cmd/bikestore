@@ -14,7 +14,7 @@ Entorno de evidencia: Linux, Django 5.2.19, navegador Chromium, perfil explícit
 | Migraciones | sin cambios pendientes de generar |
 
 ## Archivos de evidencia
-En Git, evidence contiene los resultados de Django y Newman y JSON de interacción y visualización. SHA256SUMS.txt permite comprobar los archivos versionados. El ZIP original preserva todas las capturas y su manifiesto completo. Los datos y operaciones representados son ficticios de auditoría.
+evidence contiene resultados de Django y Newman, JSON de interacción y visualización y capturas. SHA256SUMS.txt permite comprobar su integridad. Los datos y operaciones representados son ficticios de auditoría.
 
 ## Límites y decisiones
 - No se ejecutaron MySQL/MariaDB reales ni Windows en este entorno. CODEX_VALIDACION.md documenta las pruebas necesarias. Las restricciones SQL y la concurrencia multiconexión real deben certificarse allí; las verificaciones aquí no equivalen a esa certificación.
@@ -23,4 +23,4 @@ En Git, evidence contiene los resultados de Django y Newman y JSON de interacci�
 - Idempotencia para POST con clave UUID; otros métodos usan control de versión. Advertencia de duplicados comerciales es deliberadamente no única, no bloquea creaciones concurrentes con claves diferentes.
 - Borradores en sessionStorage de la pestaña; no son copias en base de datos ni recuperación después de cerrar el navegador. Sin JavaScript, el CRUD tradicional sigue funcionando, sin algunas mejoras visuales/filtros instantáneos.
 - Pruebas de teclado y controles accesibles, no una certificación WCAG integral; un motor de navegador.
-- Durante la auditoría original no se modificaron R1/R2 ni repositorios remotos; la integración posterior se registra con commits reales en EVA02 R3.
+- No se han modificado R1/R2 ni repositorios remotos.

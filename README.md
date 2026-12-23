@@ -92,14 +92,6 @@ python manage.py runserver --settings=config.settings_test --insecure
 ```
 El último comando sirve únicamente para revisar la interfaz. No usar la vista de prueba en la defensa.
 
-## Git y distribución
+## Git
 
-Esta revisión se integra como EVA02 R3 desde el commit histórico `3855309` (BikeStore 1.0, 25/11/2026), mediante ramas de backend, frontend, pruebas y documentación. `main` (EVA04) se conserva intacta. La integración de la versión ya desarrollada se realiza ahora, sin fechas ni autores retroactivos.
-
-El repositorio incluye el código y las evidencias de texto; por práctica de distribución, los paquetes de terceros (`wheels/`) y las capturas de auditoría no se versionan. Se conservan en el ZIP original de entrega `BikeStore_EVA02_R3.zip` (SHA-256: `755d54f94179dc126413eedb64c5c88f4118141f463e36dff0a99a678a99b2eb`). Solicita ese ZIP a Iván para la instalación sin Internet. Copia su carpeta `wheels/` a la raíz de esta rama antes de ejecutar PREPARAR.bat. Como alternativa, en Windows con Internet y Python compatible, genera los wheels con:
-
-```powershell
-py -3.13 -m pip download --only-binary=:all: -r requirements.txt -d wheels
-```
-
-Usa una base nueva, no la base de EVA04. Reproduce las pruebas antes de certificar MySQL/MariaDB y Windows. El repositorio no contiene claves reales, bases de datos ni entornos virtuales.
+Conserva el repositorio original y su historial. Crea una rama real de trabajo desde la entrega de noviembre, copia los archivos de esta revisión excluyendo evidencia pesada, wheels, .env y .venv si corresponde, revisa los diffs y realiza commits coherentes con las mejoras que entiendas y puedas explicar. No se han creado commits falsos ni modificado GitHub. Verifica con el docente que la modalidad individual está aceptada.
