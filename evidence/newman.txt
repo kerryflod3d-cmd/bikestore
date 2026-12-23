@@ -1,0 +1,75 @@
+newman
+
+BikeStore EVA02 R3
+
+→ 01 Obtener cookie CSRF
+  GET http://127.0.0.1:8765/api/bicicletas/ [200 OK, 4.31kB, 15ms]
+  ✓  200 esperado
+  ✓  cookie CSRF
+
+→ 02 Crear bicicleta
+  POST http://127.0.0.1:8765/api/bicicletas/ [201 Created, 729B, 72ms]
+  ✓  201 esperado
+  ✓  Location presente
+
+→ 03 Leer referencia
+  GET http://127.0.0.1:8765/api/bicicletas/17/ [200 OK, 693B, 45ms]
+  ✓  200 esperado
+  ✓  precio original
+
+→ 04 PUT completo
+  PUT http://127.0.0.1:8765/api/bicicletas/17/ [200 OK, 694B, 62ms]
+  ✓  200 esperado
+  ✓  mismo identificador
+
+→ 05 PATCH stock
+  PATCH http://127.0.0.1:8765/api/bicicletas/17/ [200 OK, 694B, 57ms]
+  ✓  200 esperado
+  ✓  precio conservado
+  ✓  stock actualizado
+
+→ 05b Rechazar versión antigua
+  PATCH http://127.0.0.1:8765/api/bicicletas/17/ [412 Precondition Failed, 795B, 45ms]
+  ✓  412 por versión antigua
+
+→ 06 Rechazar valor inválido
+  PATCH http://127.0.0.1:8765/api/bicicletas/17/ [400 Bad Request, 549B, 49ms]
+  ✓  400 esperado
+
+→ 07 Confirmar que no cambió
+  GET http://127.0.0.1:8765/api/bicicletas/17/ [200 OK, 694B, 43ms]
+  ✓  200 esperado
+  ✓  stock conservado
+
+→ 08 OPTIONS
+  OPTIONS http://127.0.0.1:8765/api/bicicletas/17/ [204 No Content, 489B, 43ms]
+  ✓  204 esperado
+  ✓  PATCH permitido
+
+→ 09 DELETE
+  DELETE http://127.0.0.1:8765/api/bicicletas/17/ [204 No Content, 442B, 48ms]
+  ✓  204 esperado
+
+→ 10 Confirmar 404
+  GET http://127.0.0.1:8765/api/bicicletas/17/ [404 Not Found, 471B, 46ms]
+  ✓  404 esperado
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                11 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                11 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                19 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 655ms                                      │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 5.65kB (approx)                           │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 47ms [min: 15ms, max: 72ms, s.d.: 13ms] │
+└────────────────────────────────────────────────────────────────┘

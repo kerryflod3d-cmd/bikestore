@@ -1,0 +1,61 @@
+[
+  {
+    "caso": "Validación de navegador",
+    "resultado": "OK"
+  },
+  {
+    "caso": "POST creación real",
+    "resultado": "OK",
+    "codigo": 201,
+    "id": 15
+  },
+  {
+    "caso": "GET ficha persistida",
+    "resultado": "OK",
+    "codigo": 200
+  },
+  {
+    "caso": "PUT actualización completa",
+    "resultado": "OK",
+    "codigo": 200
+  },
+  {
+    "caso": "PATCH ajuste sin perder precio",
+    "resultado": "OK",
+    "codigo": 200
+  },
+  {
+    "caso": "Búsqueda real",
+    "resultado": "OK"
+  },
+  {
+    "caso": "Cancelar eliminación conserva registro",
+    "resultado": "OK"
+  },
+  {
+    "caso": "DELETE real",
+    "resultado": "OK",
+    "codigo": 204
+  },
+  {
+    "caso": "Eliminación persistida",
+    "resultado": "OK",
+    "codigo": 404
+  },
+  {
+    "caso": "Historial conserva operaciones",
+    "resultado": "OK"
+  },
+  {
+    "caso": "Exportación CSV desde interfaz",
+    "resultado": "OK"
+  },
+  {
+    "caso": "Sin errores JavaScript",
+    "resultado": "OK"
+  },
+  {
+    "caso": "Respaldo POST sin JavaScript",
+    "resultado": "OK"
+  }
+]

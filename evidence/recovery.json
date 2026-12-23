@@ -1,0 +1,21 @@
+{
+  "motor": "sqlite",
+  "casos": [
+    {
+      "caso": "Migración 0002 → 0004, preservación de ID y datos",
+      "resultado": "OK"
+    },
+    {
+      "caso": "Corte antes de commit: rollback de datos e historial, integridad al reabrir",
+      "resultado": "OK"
+    },
+    {
+      "caso": "Persistencia de escritura confirmada al reiniciar proceso",
+      "resultado": "OK"
+    },
+    {
+      "caso": "Respaldo lógico y restauración en base nueva",
+      "resultado": "OK"
+    }
+  ]
+}

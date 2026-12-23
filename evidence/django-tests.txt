@@ -1,0 +1,126 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 91 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, staticfiles
+  Apply all migrations: auth, bicicletas, contenttypes, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying bicicletas.0001_initial... OK
+  Applying bicicletas.0002_alter_bicicleta_options_alter_bicicleta_descripcion_and_more... OK
+  Applying bicicletas.0003_operacion_bicicleta_version_and_more... OK
+  Applying bicicletas.0004_solicitudcreacion... OK
+  Applying sessions.0001_initial...test_all_writes_require_csrf (bicicletas.tests.ApiTests.test_all_writes_require_csrf) ... ok
+test_api_missing_no_change (bicicletas.tests.ApiTests.test_api_missing_no_change) ... ok
+test_content_type (bicicletas.tests.ApiTests.test_content_type) ... ok
+test_delete (bicicletas.tests.ApiTests.test_delete) ... ok
+test_get_collection (bicicletas.tests.ApiTests.test_get_collection) ... ok
+test_get_detail (bicicletas.tests.ApiTests.test_get_detail) ... ok
+test_head (bicicletas.tests.ApiTests.test_head) ... ok
+test_invalid_payloads (bicicletas.tests.ApiTests.test_invalid_payloads) ... ok
+test_malformed_json (bicicletas.tests.ApiTests.test_malformed_json) ... ok
+test_no_login (bicicletas.tests.ApiTests.test_no_login) ... ok
+test_nonobject (bicicletas.tests.ApiTests.test_nonobject) ... ok
+test_not_found (bicicletas.tests.ApiTests.test_not_found) ... ok
+test_options (bicicletas.tests.ApiTests.test_options) ... ok
+test_other_origin_rejected (bicicletas.tests.ApiTests.test_other_origin_rejected) ... ok
+test_patch_empty (bicicletas.tests.ApiTests.test_patch_empty) ... ok
+test_patch_only_stock (bicicletas.tests.ApiTests.test_patch_only_stock) ... ok
+test_post_location_and_persistence (bicicletas.tests.ApiTests.test_post_location_and_persistence) ... ok
+test_put_complete (bicicletas.tests.ApiTests.test_put_complete) ... ok
+test_put_missing (bicicletas.tests.ApiTests.test_put_missing) ... ok
+test_sql_injection_search (bicicletas.tests.ApiTests.test_sql_injection_search) ... ok
+test_too_large (bicicletas.tests.ApiTests.test_too_large) ... ok
+test_unsupported_methods (bicicletas.tests.ApiTests.test_unsupported_methods) ... ok
+test_whitespace_normalized (bicicletas.tests.ApiTests.test_whitespace_normalized) ... ok
+test_xss_rendered_as_text (bicicletas.tests.ApiTests.test_xss_rendered_as_text) ... ok
+test_503_api (bicicletas.tests.ExtraTests.test_503_api) ... ok
+test_503_web (bicicletas.tests.ExtraTests.test_503_web) ... ok
+test_db_constraints (bicicletas.tests.ExtraTests.test_db_constraints) ... ok
+test_demo_no_overwrite (bicicletas.tests.ExtraTests.test_demo_no_overwrite) ... ok
+test_detail (bicicletas.tests.ExtraTests.test_detail) ... ok
+test_filter_state_and_order (bicicletas.tests.ExtraTests.test_filter_state_and_order) ... ok
+test_invalid_order_allowlist (bicicletas.tests.ExtraTests.test_invalid_order_allowlist) ... ok
+test_page_bounds (bicicletas.tests.ExtraTests.test_page_bounds) ... ok
+test_statistics_value (bicicletas.tests.ExtraTests.test_statistics_value) ... ok
+test_bd_rechaza_precio_cero (bicicletas.tests.InventarioTests.test_bd_rechaza_precio_cero) ... ok
+test_bd_rechaza_stock_negativo (bicicletas.tests.InventarioTests.test_bd_rechaza_stock_negativo) ... ok
+test_busqueda_independiente (bicicletas.tests.InventarioTests.test_busqueda_independiente) ... ok
+test_busqueda_y_filtro (bicicletas.tests.InventarioTests.test_busqueda_y_filtro) ... ok
+test_crear_persiste_en_bd (bicicletas.tests.InventarioTests.test_crear_persiste_en_bd) ... ok
+test_editar_invalido_no_modifica_bd (bicicletas.tests.InventarioTests.test_editar_invalido_no_modifica_bd) ... ok
+test_editar_no_duplica_registro (bicicletas.tests.InventarioTests.test_editar_no_duplica_registro) ... ok
+test_filtro_independiente (bicicletas.tests.InventarioTests.test_filtro_independiente) ... ok
+test_formulario_crear (bicicletas.tests.InventarioTests.test_formulario_crear) ... ok
+test_formulario_editar_precargado (bicicletas.tests.InventarioTests.test_formulario_editar_precargado) ... ok
+test_get_eliminar_solo_confirma (bicicletas.tests.InventarioTests.test_get_eliminar_solo_confirma) ... ok
+test_id_inexistente_devuelve_404 (bicicletas.tests.InventarioTests.test_id_inexistente_devuelve_404) ... ok
+test_inicio (bicicletas.tests.InventarioTests.test_inicio) ... ok
+test_listar (bicicletas.tests.InventarioTests.test_listar) ... ok
+test_metodos_http_no_permitidos (bicicletas.tests.InventarioTests.test_metodos_http_no_permitidos) ... ok
+test_post_eliminar_borra_registro (bicicletas.tests.InventarioTests.test_post_eliminar_borra_registro) ... ok
+test_post_sin_csrf_es_rechazado (bicicletas.tests.InventarioTests.test_post_sin_csrf_es_rechazado) ... ok
+test_rechazar_datos_invalidos (bicicletas.tests.InventarioTests.test_rechazar_datos_invalidos) ... ok
+test_stock_cero_es_valido (bicicletas.tests.InventarioTests.test_stock_cero_es_valido) ... ok
+test_confirm_duplicate_api (bicicletas.tests.RevisionR2Tests.test_confirm_duplicate_api) ... ok
+test_confirm_duplicate_web (bicicletas.tests.RevisionR2Tests.test_confirm_duplicate_web) ... ok
+test_create_log (bicicletas.tests.RevisionR2Tests.test_create_log) ... ok
+test_csv_filtered_and_escaped (bicicletas.tests.RevisionR2Tests.test_csv_filtered_and_escaped) ... ok
+test_dashboard_kpi_filter (bicicletas.tests.RevisionR2Tests.test_dashboard_kpi_filter) ... ok
+test_db_description_bound (bicicletas.tests.RevisionR2Tests.test_db_description_bound) ... ok
+test_db_trim (bicicletas.tests.RevisionR2Tests.test_db_trim) ... ok
+test_db_version (bicicletas.tests.RevisionR2Tests.test_db_version) ... ok
+test_delete_log_persiste (bicicletas.tests.RevisionR2Tests.test_delete_log_persiste) ... ok
+test_etag_incrementa (bicicletas.tests.RevisionR2Tests.test_etag_incrementa) ... ok
+test_history_view (bicicletas.tests.RevisionR2Tests.test_history_view) ... ok
+test_precondition_obligatoria (bicicletas.tests.RevisionR2Tests.test_precondition_obligatoria) ... ok
+test_rollback_create_if_log_fails (bicicletas.tests.RevisionR2Tests.test_rollback_create_if_log_fails) ... ok
+test_rollback_update_if_log_fails (bicicletas.tests.RevisionR2Tests.test_rollback_update_if_log_fails) ... ok
+test_stale_api_no_sobrescribe (bicicletas.tests.RevisionR2Tests.test_stale_api_no_sobrescribe) ... ok
+test_stale_delete_no_elimina (bicicletas.tests.RevisionR2Tests.test_stale_delete_no_elimina) ... ok
+test_stale_form_no_overwrite (bicicletas.tests.RevisionR2Tests.test_stale_form_no_overwrite) ... ok
+test_update_log_snapshots (bicicletas.tests.RevisionR2Tests.test_update_log_snapshots) ... ok
+test_advanced_filters (bicicletas.tests.RevisionR3Tests.test_advanced_filters) ... ok
+test_copy_resets_stock (bicicletas.tests.RevisionR3Tests.test_copy_resets_stock) ... ok
+test_diagnostic_no_false_sql_pass (bicicletas.tests.RevisionR3Tests.test_diagnostic_no_false_sql_pass) ... ok
+test_duplicate_json_keys (bicicletas.tests.RevisionR3Tests.test_duplicate_json_keys) ... ok
+test_duplicate_rollback_key_then_confirm (bicicletas.tests.RevisionR3Tests.test_duplicate_rollback_key_then_confirm) ... ok
+test_edit_duplicate_warning (bicicletas.tests.RevisionR3Tests.test_edit_duplicate_warning) ... ok
+test_failed_log_rolls_back_key (bicicletas.tests.RevisionR3Tests.test_failed_log_rolls_back_key) ... ok
+test_history_comparison_only_changes (bicicletas.tests.RevisionR3Tests.test_history_comparison_only_changes) ... ok
+test_idempotency_after_delete (bicicletas.tests.RevisionR3Tests.test_idempotency_after_delete) ... ok
+test_idempotency_different_payload (bicicletas.tests.RevisionR3Tests.test_idempotency_different_payload) ... ok
+test_idempotency_replay (bicicletas.tests.RevisionR3Tests.test_idempotency_replay) ... ok
+test_invalid_idempotency_key (bicicletas.tests.RevisionR3Tests.test_invalid_idempotency_key) ... ok
+test_native_conflict_preserves_values (bicicletas.tests.RevisionR3Tests.test_native_conflict_preserves_values) ... ok
+test_native_idempotency (bicicletas.tests.RevisionR3Tests.test_native_idempotency) ... ok
+test_nonfinite_json (bicicletas.tests.RevisionR3Tests.test_nonfinite_json) ... ok
+test_noop_no_new_version (bicicletas.tests.RevisionR3Tests.test_noop_no_new_version) ... ok
+test_safe_return_and_filters (bicicletas.tests.RevisionR3Tests.test_safe_return_and_filters) ... ok
+test_select_100_ids (bicicletas.tests.RevisionR3Tests.test_select_100_ids) ... ok
+test_selected_export (bicicletas.tests.RevisionR3Tests.test_selected_export) ... ok
+test_sizes_and_cards (bicicletas.tests.RevisionR3Tests.test_sizes_and_cards) ... ok
+test_stale_comparison_payload (bicicletas.tests.RevisionR3Tests.test_stale_comparison_payload) ... ok
+
+----------------------------------------------------------------------
+Ran 91 tests in 0.551s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).

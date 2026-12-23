@@ -1,0 +1,37 @@
+{
+  "motor": "sqlite",
+  "registros": 10000,
+  "fixture_ms": 236,
+  "pruebas": [
+    {
+      "caso": "Panel",
+      "ms": 19.31,
+      "consultas": 4,
+      "status": 200
+    },
+    {
+      "caso": "Inventario página 1000",
+      "ms": 9.01,
+      "consultas": 4,
+      "status": 200
+    },
+    {
+      "caso": "API filtro",
+      "ms": 2.22,
+      "consultas": 2,
+      "status": 200
+    },
+    {
+      "caso": "API búsqueda",
+      "ms": 2.67,
+      "consultas": 2,
+      "status": 200
+    },
+    {
+      "caso": "CSV filtrado",
+      "ms": 48.92,
+      "registros": 5000,
+      "status": 200
+    }
+  ]
+}

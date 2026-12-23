@@ -1,0 +1,348 @@
+{
+  "info": {
+    "name": "BikeStore EVA02 R3",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "csrf",
+      "value": ""
+    },
+    {
+      "key": "id",
+      "value": ""
+    },
+    {
+      "key": "etag",
+      "value": ""
+    },
+    {
+      "key": "etag_anterior",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 Obtener cookie CSRF",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/bicicletas/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 esperado\", () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"csrf\", pm.cookies.get(\"csrftoken\"));",
+              "pm.test(\"cookie CSRF\",()=>pm.expect(pm.collectionVariables.get(\"csrf\")).to.be.ok);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Crear bicicleta",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/api/bicicletas/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"marca\": \"Auditoria\", \"modelo\": \"EVA02-{{$timestamp}}\", \"tipo\": \"mtb\", \"aro\": \"29\", \"color\": \"Negro\", \"precio\": 399990, \"stock\": 3, \"descripcion\": \"Registro temporal de Postman\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"201 esperado\", () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.set(\"id\",pm.response.json().id);",
+              "pm.test(\"Location presente\",()=>pm.expect(pm.response.headers.get(\"Location\")).to.include(\"/api/bicicletas/\"));",
+              "pm.collectionVariables.set(\"etag_anterior\",pm.collectionVariables.get(\"etag\")); pm.collectionVariables.set(\"etag\",pm.response.headers.get(\"ETag\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "03 Leer referencia",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/bicicletas/{{id}}/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 esperado\", () => pm.response.to.have.status(200));",
+              "pm.test(\"precio original\",()=>pm.expect(pm.response.json().precio).to.eql(399990));",
+              "pm.collectionVariables.set(\"etag_anterior\",pm.collectionVariables.get(\"etag\")); pm.collectionVariables.set(\"etag\",pm.response.headers.get(\"ETag\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "04 PUT completo",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "If-Match",
+            "value": "{{etag}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/bicicletas/{{id}}/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"marca\": \"Auditoria\", \"modelo\": \"EVA02-actualizada\", \"tipo\": \"mtb\", \"aro\": \"29\", \"color\": \"Negro\", \"precio\": 419990, \"stock\": 3, \"descripcion\": \"Registro temporal de Postman\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 esperado\", () => pm.response.to.have.status(200));",
+              "pm.test(\"mismo identificador\",()=>pm.expect(String(pm.response.json().id)).to.eql(String(pm.collectionVariables.get(\"id\"))));",
+              "pm.collectionVariables.set(\"etag_anterior\",pm.collectionVariables.get(\"etag\")); pm.collectionVariables.set(\"etag\",pm.response.headers.get(\"ETag\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 PATCH stock",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "If-Match",
+            "value": "{{etag}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/bicicletas/{{id}}/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"stock\": 6}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 esperado\", () => pm.response.to.have.status(200));",
+              "pm.test(\"precio conservado\",()=>pm.expect(pm.response.json().precio).to.eql(419990));",
+              "pm.test(\"stock actualizado\",()=>pm.expect(pm.response.json().stock).to.eql(6));",
+              "pm.collectionVariables.set(\"etag_anterior\",pm.collectionVariables.get(\"etag\")); pm.collectionVariables.set(\"etag\",pm.response.headers.get(\"ETag\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05b Rechazar versión antigua",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "If-Match",
+            "value": "{{etag_anterior}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/bicicletas/{{id}}/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"stock\":99}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"412 por versión antigua\",()=>pm.response.to.have.status(412));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "06 Rechazar valor inválido",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "If-Match",
+            "value": "{{etag}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/bicicletas/{{id}}/",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"stock\": -1}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"400 esperado\", () => pm.response.to.have.status(400));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Confirmar que no cambió",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/bicicletas/{{id}}/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"200 esperado\", () => pm.response.to.have.status(200));",
+              "pm.test(\"stock conservado\",()=>pm.expect(pm.response.json().stock).to.eql(6));",
+              "pm.collectionVariables.set(\"etag_anterior\",pm.collectionVariables.get(\"etag\")); pm.collectionVariables.set(\"etag\",pm.response.headers.get(\"ETag\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "08 OPTIONS",
+      "request": {
+        "method": "OPTIONS",
+        "header": [],
+        "url": "{{baseUrl}}/api/bicicletas/{{id}}/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"204 esperado\", () => pm.response.to.have.status(204));",
+              "pm.test(\"PATCH permitido\",()=>pm.expect(pm.response.headers.get(\"Allow\")).to.include(\"PATCH\"));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "09 DELETE",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "X-CSRFToken",
+            "value": "{{csrf}}"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "If-Match",
+            "value": "{{etag}}"
+          }
+        ],
+        "url": "{{baseUrl}}/api/bicicletas/{{id}}/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"204 esperado\", () => pm.response.to.have.status(204));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10 Confirmar 404",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/api/bicicletas/{{id}}/"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"404 esperado\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
